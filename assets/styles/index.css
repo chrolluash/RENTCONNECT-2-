@@ -246,6 +246,11 @@ nav {
     animation: fadeIn 0.3s ease;
 }
 
+#termsModal,
+#privacyModal {
+    z-index: 2000;
+}
+
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -437,6 +442,32 @@ nav {
     color: #064420;
     cursor: not-allowed;
     opacity: 0.6;
+}
+
+/* Form footer for login/signup links */
+.form-footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #E4EFE7;
+}
+
+.form-footer p {
+    font-size: 14px;
+    color: #064420;
+    opacity: 0.8;
+}
+
+.form-footer a {
+    color: #064420;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.form-footer a:hover {
+    color: #053619;
+    text-decoration: underline;
 }
 
 /* About Section */
@@ -747,4 +778,136 @@ nav {
     .stat-card {
         padding: 25px;
     }
+}
+
+/* Terms and Agreements Styling */
+.terms-group {
+    margin: 25px 0;
+    padding: 15px;
+    background: rgba(228, 239, 231, 0.3);
+    border-radius: 10px;
+    border: 1px solid #E4EFE7;
+}
+
+.terms-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.terms-checkbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    width: 0;
+    height: 0;
+}
+
+.checkmark {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #064420;
+    border-radius: 4px;
+    background: white;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.terms-checkbox:hover .checkmark {
+    background: rgba(6, 68, 32, 0.05);
+}
+
+.terms-checkbox input[type="checkbox"]:checked ~ .checkmark {
+    background: #064420;
+    border-color: #064420;
+}
+
+.terms-checkbox input[type="checkbox"]:checked ~ .checkmark::after {
+    content: '✓';
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.terms-text {
+    color: #064420;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.terms-text a {
+    color: #064420;
+    font-weight: 600;
+    text-decoration: underline;
+    transition: all 0.2s ease;
+}
+
+.terms-text a:hover {
+    color: #053619;
+    text-decoration-thickness: 2px;
+}
+
+/* Terms Modal Specific Styles */
+.terms-modal-content {
+    max-width: 700px;
+    max-height: 85vh;
+}
+
+.terms-content {
+    margin-top: 20px;
+    color: #064420;
+}
+
+.terms-content h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #064420;
+    margin-top: 25px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #E4EFE7;
+}
+
+.terms-content p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #064420;
+    opacity: 0.9;
+}
+
+.terms-content ul {
+    margin: 12px 0 15px 20px;
+    padding-left: 0;
+}
+
+.terms-content li {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+    color: #064420;
+    opacity: 0.85;
+    list-style-type: disc;
+}
+
+.terms-content strong {
+    color: #064420;
+    font-weight: 700;
+}
+
+.terms-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #E4EFE7;
+    font-size: 13px;
+    font-style: italic;
+    opacity: 0.7;
 }

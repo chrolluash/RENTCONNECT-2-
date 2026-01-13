@@ -95,7 +95,7 @@ if ($action === 'login') {
         if (!empty($requestedRole) && $user['role'] !== $requestedRole) {
             echo json_encode([
                 'success' => false,
-                'message' => 'This account is registered as a ' . $user['role'] . '. Please use the correct login option.'
+                'message' => '"Login failed. Please verify if you are using the correct account type."'
             ]);
             $conn->close();
             exit;

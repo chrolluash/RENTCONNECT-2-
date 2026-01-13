@@ -1,355 +1,207 @@
 <?php
-// functions/upload_profile_picture.php - Upload Profile Picture for Users
-
-// Start output buffering
-ob_start();
-
-// Start session
+// functions/messages/upload-attachment.php
 session_start();
 
-// Set headers for JSON response
-header('Content-Type: application/json; charset=utf-8');
-
-// Include database configuration
-require_once 'config.php';
-
-// Clear any previous output buffer
-ob_clean();
-
-// Log for debugging
-error_log("=== Profile Picture Upload Debug ===");
-error_log("User ID: " . ($_SESSION['user_id'] ?? 'not set'));
-error_log("POST data: " . print_r($_POST, true));
-error_log("FILES data: " . print_r($_FILES, true));
+header('Content-Type: application/json');
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => 'Please log in first'
-    ]);
-    ob_end_flush();
+    echo json_encode(['success' => false, 'message' => 'Not authenticated']);
     exit;
 }
-
-$userId = $_SESSION['user_id'];
 
 // Check if file was uploaded
-if (!isset($_FILES['profile_picture'])) {
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => 'No file uploaded - FILES array empty'
-    ]);
-    ob_end_flush();
+if (!isset($_FILES['attachment']) || $_FILES['attachment']['error'] !== UPLOAD_ERR_OK) {
+    echo json_encode(['success' => false, 'message' => 'No file uploaded or upload error']);
     exit;
 }
 
-if ($_FILES['profile_picture']['error'] !== UPLOAD_ERR_OK) {
-    $errorMessage = 'Upload error: ';
-    switch ($_FILES['profile_picture']['error']) {
-        case UPLOAD_ERR_INI_SIZE:
-            $errorMessage .= 'File exceeds upload_max_filesize';
-            break;
-        case UPLOAD_ERR_FORM_SIZE:
-            $errorMessage .= 'File exceeds MAX_FILE_SIZE';
-            break;
-        case UPLOAD_ERR_PARTIAL:
-            $errorMessage .= 'File was only partially uploaded';
-            break;
-        case UPLOAD_ERR_NO_FILE:
-            $errorMessage .= 'No file was uploaded';
-            break;
-        default:
-            $errorMessage .= 'Unknown error code ' . $_FILES['profile_picture']['error'];
-    }
-    
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => $errorMessage
-    ]);
-    ob_end_flush();
-    exit;
-}
-
-$file = $_FILES['profile_picture'];
-
-// Validate file type
-$allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
-$fileType = mime_content_type($file['tmp_name']);
-
-if (!in_array($fileType, $allowedTypes)) {
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => 'Invalid file type. Only JPG, PNG, and GIF are allowed. Got: ' . $fileType
-    ]);
-    ob_end_flush();
-    exit;
-}
-
-// Validate file size (max 5MB)
-if ($file['size'] > 5 * 1024 * 1024) {
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => 'File is too large. Maximum size is 5MB.'
-    ]);
-    ob_end_flush();
-    exit;
-}
-
-try {
-    // Create database connection
-    $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-    
-    if ($conn->connect_error) {
-        throw new Exception('Database connection failed: ' . $conn->connect_error);
-    }
-    
-    $conn->set_charset("utf8mb4");
-    
-    // Create uploads directory if it doesn't exist
-    $uploadDir = '../uploads/profiles/';
-    error_log("Upload directory: " . realpath($uploadDir));
-    
-    if (!file_exists($uploadDir)) {
-        if (!mkdir($uploadDir, 0777, true)) {
-            throw new Exception('Failed to create upload directory');
-        }
-        error_log("Created directory: " . $uploadDir);
-    }
-    
-    if (!is_writable($uploadDir)) {
-        throw new Exception('Upload directory is not writable: ' . $uploadDir);
-    }
-    
-    // Generate unique filename
-    $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
-    $filename = 'profile_' . $userId . '_' . uniqid() . '.' . $extension;
-    $filepath = $uploadDir . $filename;
-    $dbPath = 'uploads/profiles/' . $filename;
-    
-    error_log("Attempting to save to: " . $filepath);
-    
-    // Get old profile picture to delete it
-    $stmt = $conn->prepare("SELECT profile_picture FROM users WHERE id = ?");
-    $stmt->bind_param("i", $userId);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $user = $result->fetch_assoc();
-    $oldPicture = $user['profile_picture'] ?? null;
-    $stmt->close();
-    
-    // Move uploaded file
-    if (!move_uploaded_file($file['tmp_name'], $filepath)) {
-        throw new Exception('Failed to move uploaded file from ' . $file['tmp_name'] . ' to ' . $filepath);
-    }
-    
-    error_log("File saved successfully to: " . $filepath);
-    
-    // Update database
-    $stmt = $conn->prepare("UPDATE users SET profile_picture = ? WHERE id = ?");
-    $stmt->bind_param("si", $dbPath, $userId);
-    
-    if (!$stmt->execute()) {
-        // If database update fails, delete the uploaded file
-        unlink($filepath);
-        throw new Exception('Failed to update database: ' . $stmt->error);
-    }
-    
-    error_log("Database updated successfully");
-    
-    // Delete old profile picture if it exists
-    if ($oldPicture && file_exists('../' . $oldPicture)) {
-        unlink('../' . $oldPicture);
-        error_log("Deleted old picture: " . $oldPicture);
-    }
-    
-    // Update session variable
-    $_SESSION['profile_picture'] = $dbPath;
-    
-    $stmt->close();
-    $conn->close();
-    
-    ob_clean();
-    echo json_encode([
-        'success' => true,
-        'message' => 'Profile picture updated successfully',
-        'profile_picture' => $dbPath
-    ]);
-    ob_end_flush();
-    exit;
-    
-} catch (Exception $e) {
-    error_log("ERROR: " . $e->getMessage());
-    
-    if (isset($filepath) && file_exists($filepath)) {
-        unlink($filepath);
-    }
-    
-    if (isset($stmt)) $stmt->close();
-    if (isset($conn)) $conn->close();
-    
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => $e->getMessage()
-    ]);
-    ob_end_flush();
-    exit;
-}
-?><?php
-// functions/upload_profile_picture.php - Upload Profile Picture for Users
-
-// Start output buffering
-ob_start();
-
-// Start session
-session_start();
-
-// Set headers for JSON response
-header('Content-Type: application/json; charset=utf-8');
-
-// Include database configuration
-require_once 'config.php';
-
-// Clear any previous output buffer
-ob_clean();
-
-// Check if user is logged in
-if (!isset($_SESSION['user_id'])) {
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => 'Please log in first'
-    ]);
-    ob_end_flush();
-    exit;
-}
-
+$file = $_FILES['attachment'];
 $userId = $_SESSION['user_id'];
+$conversationId = $_POST['conversation_id'] ?? null;
 
-// Check if file was uploaded
-if (!isset($_FILES['profile_picture']) || $_FILES['profile_picture']['error'] !== UPLOAD_ERR_OK) {
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => 'No file uploaded or upload error occurred'
-    ]);
-    ob_end_flush();
+if (!$conversationId) {
+    echo json_encode(['success' => false, 'message' => 'Conversation ID required']);
     exit;
 }
 
-$file = $_FILES['profile_picture'];
-
-// Validate file type
-$allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
-$fileType = mime_content_type($file['tmp_name']);
-
-if (!in_array($fileType, $allowedTypes)) {
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => 'Invalid file type. Only JPG, PNG, and GIF are allowed.'
-    ]);
-    ob_end_flush();
+// Validate file size (10MB max)
+$maxSize = 10 * 1024 * 1024; // 10MB
+if ($file['size'] > $maxSize) {
+    echo json_encode(['success' => false, 'message' => 'File too large. Maximum size is 10MB']);
     exit;
 }
 
-// Validate file size (max 5MB)
-if ($file['size'] > 5 * 1024 * 1024) {
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => 'File is too large. Maximum size is 5MB.'
-    ]);
-    ob_end_flush();
+// Allowed file types
+$allowedTypes = [
+    // Images
+    'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp',
+    // Documents
+    'application/pdf',
+    'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/vnd.ms-excel',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'application/vnd.ms-powerpoint',
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    'text/plain',
+    // Archives
+    'application/zip',
+    'application/x-rar-compressed',
+    'application/x-7z-compressed'
+];
+
+$mimeType = mime_content_type($file['tmp_name']);
+if (!in_array($mimeType, $allowedTypes)) {
+    echo json_encode(['success' => false, 'message' => 'File type not allowed']);
     exit;
 }
+
+// Create upload directory if it doesn't exist
+// Use absolute path based on document root
+$projectRoot = $_SERVER['DOCUMENT_ROOT'] . '/RENTCONNECT(2)';
+$uploadDir = $projectRoot . '/uploads/messages/' . date('Y/m/');
+
+// Debug logging
+error_log("Project Root: " . $projectRoot);
+error_log("Upload Dir: " . $uploadDir);
+error_log("Upload Dir Exists: " . (file_exists($uploadDir) ? 'YES' : 'NO'));
+
+if (!file_exists($uploadDir)) {
+    if (!mkdir($uploadDir, 0777, true)) {
+        echo json_encode(['success' => false, 'message' => 'Failed to create upload directory: ' . $uploadDir]);
+        exit;
+    }
+    chmod($uploadDir, 0777); // Ensure writable
+}
+
+// Generate unique filename
+$fileExtension = pathinfo($file['name'], PATHINFO_EXTENSION);
+$fileName = uniqid() . '_' . time() . '.' . $fileExtension;
+$filePath = $uploadDir . $fileName;
+
+error_log("Temp file: " . $file['tmp_name']);
+error_log("Destination: " . $filePath);
+error_log("Temp file exists: " . (file_exists($file['tmp_name']) ? 'YES' : 'NO'));
+
+// Move uploaded file
+if (!move_uploaded_file($file['tmp_name'], $filePath)) {
+    $error = error_get_last();
+    error_log("Move failed: " . print_r($error, true));
+    echo json_encode([
+        'success' => false, 
+        'message' => 'Failed to save file',
+        'debug' => [
+            'upload_dir' => $uploadDir,
+            'file_path' => $filePath,
+            'tmp_name' => $file['tmp_name'],
+            'tmp_exists' => file_exists($file['tmp_name']),
+            'dir_writable' => is_writable($uploadDir),
+            'error' => $error
+        ]
+    ]);
+    exit;
+}
+
+error_log("File uploaded successfully to: " . $filePath);
+
+// Store relative path for database (for web access)
+$relativeFilePath = 'RENTCONNECT(2)/uploads/messages/' . date('Y/m/') . $fileName;
+
+// Determine file type category
+$fileTypeCategory = 'file';
+if (strpos($mimeType, 'image/') === 0) {
+    $fileTypeCategory = 'image';
+} elseif ($mimeType === 'application/pdf') {
+    $fileTypeCategory = 'pdf';
+} elseif (in_array($mimeType, ['application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])) {
+    $fileTypeCategory = 'document';
+} elseif (in_array($mimeType, ['application/zip', 'application/x-rar-compressed', 'application/x-7z-compressed'])) {
+    $fileTypeCategory = 'archive';
+}
+
+// Connect to database
+require_once '../config.php';
 
 try {
-    // Create database connection
-    $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+    $conn = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME, DB_USER, DB_PASS);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     
-    if ($conn->connect_error) {
-        throw new Exception('Database connection failed');
+    // Get sender info - FIXED: Use first_name and last_name instead of name
+    $stmt = $conn->prepare("SELECT first_name, last_name, role FROM users WHERE id = ?");
+    $stmt->execute([$userId]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    if (!$user) {
+        throw new Exception('User not found');
     }
     
-    $conn->set_charset("utf8mb4");
+    // Combine first_name and last_name for sender_name
+    $senderName = trim($user['first_name'] . ' ' . $user['last_name']);
     
-    // Create uploads directory if it doesn't exist
-    $uploadDir = '../uploads/profiles/';
-    if (!file_exists($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
-    }
+    // Insert message with attachment
+    $stmt = $conn->prepare("
+        INSERT INTO messages 
+        (conversation_id, sender_id, sender_type, message, attachment_path, attachment_name, attachment_type, attachment_size, sent_at) 
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())
+    ");
     
-    // Generate unique filename
-    $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
-    $filename = 'profile_' . $userId . '_' . uniqid() . '.' . $extension;
-    $filepath = $uploadDir . $filename;
-    $dbPath = 'uploads/profiles/' . $filename;
+    $message = $_POST['message'] ?? ''; // Optional text message with attachment
     
-    // Get old profile picture to delete it
-    $stmt = $conn->prepare("SELECT profile_picture FROM users WHERE id = ?");
-    $stmt->bind_param("i", $userId);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $user = $result->fetch_assoc();
-    $oldPicture = $user['profile_picture'] ?? null;
-    $stmt->close();
-    
-    // Move uploaded file
-    if (!move_uploaded_file($file['tmp_name'], $filepath)) {
-        throw new Exception('Failed to save uploaded file');
-    }
-    
-    // Update database
-    $stmt = $conn->prepare("UPDATE users SET profile_picture = ? WHERE id = ?");
-    $stmt->bind_param("si", $dbPath, $userId);
-    
-    if (!$stmt->execute()) {
-        // If database update fails, delete the uploaded file
-        unlink($filepath);
-        throw new Exception('Failed to update database');
-    }
-    
-    // Delete old profile picture if it exists
-    if ($oldPicture && file_exists('../' . $oldPicture)) {
-        unlink('../' . $oldPicture);
-    }
-    
-    // Update session variable
-    $_SESSION['profile_picture'] = $dbPath;
-    
-    $stmt->close();
-    $conn->close();
-    
-    ob_clean();
-    echo json_encode([
-        'success' => true,
-        'message' => 'Profile picture updated successfully',
-        'profile_picture' => $dbPath
+    $stmt->execute([
+        $conversationId,
+        $userId,
+        $user['role'],
+        $message,
+        $relativeFilePath,
+        $file['name'],
+        $fileTypeCategory,
+        $file['size']
     ]);
-    ob_end_flush();
-    exit;
     
+    $messageId = $conn->lastInsertId();
+    
+    // Update conversation last message time (using conversation_id not id)
+    $stmt = $conn->prepare("UPDATE conversations SET updated_at = NOW() WHERE conversation_id = ?");
+    $stmt->execute([$conversationId]);
+    
+    // Get the complete message data
+    $stmt = $conn->prepare("
+        SELECT m.*, 
+               CONCAT(u.first_name, ' ', u.last_name) as sender_name 
+        FROM messages m
+        JOIN users u ON m.sender_id = u.id
+        WHERE m.message_id = ?
+    ");
+    $stmt->execute([$messageId]);
+    $messageData = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    echo json_encode([
+        'success' => true, 
+        'message' => 'File uploaded successfully',
+        'file_path' => $relativeFilePath,
+        'file_name' => $file['name'],
+        'file_type' => $fileTypeCategory,
+        'file_size' => $file['size'],
+        'message_id' => $messageId,
+        'message_data' => $messageData
+    ]);
+    
+} catch (PDOException $e) {
+    // Delete uploaded file if database insert fails
+    if (file_exists($filePath)) {
+        unlink($filePath);
+    }
+    
+    error_log("Upload error: " . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
 } catch (Exception $e) {
-    if (isset($filepath) && file_exists($filepath)) {
-        unlink($filepath);
+    // Delete uploaded file if any error occurs
+    if (file_exists($filePath)) {
+        unlink($filePath);
     }
     
-    if (isset($stmt)) $stmt->close();
-    if (isset($conn)) $conn->close();
-    
-    ob_clean();
-    echo json_encode([
-        'success' => false,
-        'message' => $e->getMessage()
-    ]);
-    ob_end_flush();
-    exit;
+    error_log("Upload error: " . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }
 ?>

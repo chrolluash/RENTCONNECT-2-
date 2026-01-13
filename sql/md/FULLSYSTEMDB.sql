@@ -44,9 +44,71 @@ CREATE TABLE IF NOT EXISTS property_photos (
     FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Create uploads directory structure
--- Make sure to create these folders in your project:
--- uploads/
--- uploads/properties/
+-- Create rental_applications table
+CREATE TABLE rental_applications (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    tenant_id INT(11) NOT NULL,
+    landlord_id INT(11) NOT NULL,
+    property_id INT(11) NOT NULL,
+    full_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    current_address TEXT NULL,
+    employment_status ENUM('employed', 'self-employed', 'student', 'retired', 'unemployed') NOT NULL,
+    employer_name VARCHAR(255) NULL,
+    occupation VARCHAR(255) NULL,
+    monthly_income DECIMAL(10,2) NULL,
+    reference_name VARCHAR(255) NULL,
+    reference_phone VARCHAR(50) NULL,
+    reference_relationship VARCHAR(100) NULL,
+    move_in_date DATE NULL,
+    message TEXT NULL,
+    id_document_path VARCHAR(500) NULL,
+    status ENUM('pending', 'approved', 'rejected') NULL DEFAULT 'pending',
+    applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    reviewed_at TIMESTAMP NULL,
+    landlord_notes TEXT NULL,
+    PRIMARY KEY (id),
+    KEY tenant_id (tenant_id),
+    KEY landlord_id (landlord_id),
+    KEY property_id (property_id),
+    KEY status (status)
+);
+
+-- Create conversations table
+CREATE TABLE conversations (
+    conversation_id VARCHAR(50) NOT NULL,
+    tenant_id INT(11) NOT NULL,
+    landlord_id INT(11) NOT NULL,
+    property_id INT(11) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (conversation_id),
+    KEY tenant_id (tenant_id),
+    KEY landlord_id (landlord_id),
+    KEY property_id (property_id),
+    KEY updated_at (updated_at)
+);
+
+-- Create messages table
+CREATE TABLE messages (
+    message_id INT(11) NOT NULL AUTO_INCREMENT,
+    conversation_id VARCHAR(50) NOT NULL,
+    sender_id INT(11) NOT NULL,
+    sender_type ENUM('tenant', 'landlord') NOT NULL,
+    message TEXT NULL,
+    attachment_path VARCHAR(500) NULL,
+    attachment_name VARCHAR(255) NULL,
+    attachment_type VARCHAR(50) NULL,
+    attachment_size INT(11) NULL,
+    is_read TINYINT(1) NULL DEFAULT 0,
+    sent_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (message_id),
+    KEY conversation_id (conversation_id),
+    KEY sender_id (sender_id),
+    KEY is_read (is_read),
+    KEY sent_at (sent_at)
+);
+
 
     

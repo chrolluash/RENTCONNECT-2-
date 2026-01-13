@@ -205,3 +205,297 @@
 [2025-11-28 15:37:10] HTTP Code: 0
 [2025-11-28 15:37:10] cURL Error: Could not resolve host: nominatim.openstreetmap.org
 [2025-11-28 15:37:10] CURL ERROR: Could not resolve host: nominatim.openstreetmap.org
+[2025-12-12 03:04:02] === GEOCODE REQUEST START ===
+[2025-12-12 03:04:02] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=PUTATAN%20MUNTINLUPA
+[2025-12-12 03:04:02] QUERY_STRING: q=PUTATAN%20MUNTINLUPA
+[2025-12-12 03:04:02] HTTP_PROXY env: not set
+[2025-12-12 03:04:02] HTTPS_PROXY env: http://
+[2025-12-12 03:04:02] Query from $_GET: [PUTATAN MUNTINLUPA]
+[2025-12-12 03:04:02] Search query: [PUTATAN MUNTINLUPA, Philippines]
+[2025-12-12 03:04:02] URL: https://nominatim.openstreetmap.org/search?q=PUTATAN+MUNTINLUPA%2C+Philippines&format=json&addressdetails=1&limit=5
+[2025-12-12 03:04:02] Executing cURL...
+[2025-12-12 03:04:03] HTTP Code: 200
+[2025-12-12 03:04:03] cURL Error: none
+[2025-12-12 03:04:03] Results found: 1
+[2025-12-12 03:04:03] SUCCESS: 1 results
+[2025-12-12 03:04:03] Top result: Putatan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, Philippines
+[2025-12-12 03:04:03] === GEOCODE REQUEST END ===
+[2025-12-14 16:37:41] === GEOCODE REQUEST START ===
+[2025-12-14 16:37:41] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=7C%20compound%20alabang
+[2025-12-14 16:37:41] QUERY_STRING: q=7C%20compound%20alabang
+[2025-12-14 16:37:41] HTTP_PROXY env: not set
+[2025-12-14 16:37:41] HTTPS_PROXY env: http://
+[2025-12-14 16:37:41] Query from $_GET: [7C compound alabang]
+[2025-12-14 16:37:41] Search query: [7C compound alabang, Philippines]
+[2025-12-14 16:37:41] URL: https://nominatim.openstreetmap.org/search?q=7C+compound+alabang%2C+Philippines&format=json&addressdetails=1&limit=5
+[2025-12-14 16:37:41] Executing cURL...
+[2025-12-14 16:37:43] HTTP Code: 200
+[2025-12-14 16:37:43] cURL Error: none
+[2025-12-14 16:37:43] Results found: 1
+[2025-12-14 16:37:43] SUCCESS: 1 results
+[2025-12-14 16:37:43] Top result: 7C Compound, Alabang, Muntinlupa District 2, Muntinlupa, Southern Manila District, Metro Manila, 1781, Philippines
+[2025-12-14 16:37:43] === GEOCODE REQUEST END ===
+[2026-01-05 09:05:31] === GEOCODE REQUEST START ===
+[2026-01-05 09:05:31] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=F%20Calimag
+[2026-01-05 09:05:31] QUERY_STRING: q=F%20Calimag
+[2026-01-05 09:05:31] HTTP_PROXY env: not set
+[2026-01-05 09:05:31] HTTPS_PROXY env: http://
+[2026-01-05 09:05:31] Query from $_GET: [F Calimag]
+[2026-01-05 09:05:31] Search query: [F Calimag, Philippines]
+[2026-01-05 09:05:31] URL: https://nominatim.openstreetmap.org/search?q=F+Calimag%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-05 09:05:31] Executing cURL...
+[2026-01-05 09:05:31] HTTP Code: 0
+[2026-01-05 09:05:31] cURL Error: Could not resolve host: nominatim.openstreetmap.org
+[2026-01-05 09:05:31] CURL ERROR: Could not resolve host: nominatim.openstreetmap.org
+[2026-01-05 09:05:38] === GEOCODE REQUEST START ===
+[2026-01-05 09:05:38] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=Calimag
+[2026-01-05 09:05:38] QUERY_STRING: q=Calimag
+[2026-01-05 09:05:38] HTTP_PROXY env: not set
+[2026-01-05 09:05:38] HTTPS_PROXY env: not set
+[2026-01-05 09:05:38] Query from $_GET: [Calimag]
+[2026-01-05 09:05:38] Search query: [Calimag, Philippines]
+[2026-01-05 09:05:38] URL: https://nominatim.openstreetmap.org/search?q=Calimag%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-05 09:05:38] Executing cURL...
+[2026-01-05 09:05:38] HTTP Code: 0
+[2026-01-05 09:05:38] cURL Error: Could not resolve host: nominatim.openstreetmap.org
+[2026-01-05 09:05:38] CURL ERROR: Could not resolve host: nominatim.openstreetmap.org
+[2026-01-06 12:40:16] === GEOCODE REQUEST START ===
+[2026-01-06 12:40:16] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=7C%20compound%20alabang
+[2026-01-06 12:40:16] QUERY_STRING: q=7C%20compound%20alabang
+[2026-01-06 12:40:16] HTTP_PROXY env: not set
+[2026-01-06 12:40:16] HTTPS_PROXY env: http://
+[2026-01-06 12:40:16] Query from $_GET: [7C compound alabang]
+[2026-01-06 12:40:16] Search query: [7C compound alabang, Philippines]
+[2026-01-06 12:40:16] URL: https://nominatim.openstreetmap.org/search?q=7C+compound+alabang%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-06 12:40:16] Executing cURL...
+[2026-01-06 12:40:21] HTTP Code: 200
+[2026-01-06 12:40:21] cURL Error: none
+[2026-01-06 12:40:21] Results found: 1
+[2026-01-06 12:40:21] SUCCESS: 1 results
+[2026-01-06 12:40:21] Top result: 7C Compound, Alabang, Muntinlupa District 2, Muntinlupa, Southern Manila District, Metro Manila, 1781, Philippines
+[2026-01-06 12:40:21] === GEOCODE REQUEST END ===
+[2026-01-06 12:40:33] === GEOCODE REQUEST START ===
+[2026-01-06 12:40:33] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=Calimag
+[2026-01-06 12:40:33] QUERY_STRING: q=Calimag
+[2026-01-06 12:40:33] HTTP_PROXY env: not set
+[2026-01-06 12:40:33] HTTPS_PROXY env: not set
+[2026-01-06 12:40:33] Query from $_GET: [Calimag]
+[2026-01-06 12:40:33] Search query: [Calimag, Philippines]
+[2026-01-06 12:40:33] URL: https://nominatim.openstreetmap.org/search?q=Calimag%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-06 12:40:33] Executing cURL...
+[2026-01-06 12:40:39] HTTP Code: 200
+[2026-01-06 12:40:39] cURL Error: none
+[2026-01-06 12:40:39] Results found: 1
+[2026-01-06 12:40:39] SUCCESS: 1 results
+[2026-01-06 12:40:39] Top result: Calimag, Ifugao, Cordillera Administrative Region, Philippines
+[2026-01-06 12:40:39] === GEOCODE REQUEST END ===
+[2026-01-06 12:41:17] === GEOCODE REQUEST START ===
+[2026-01-06 12:41:17] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=F.%20Calimag
+[2026-01-06 12:41:17] QUERY_STRING: q=F.%20Calimag
+[2026-01-06 12:41:17] HTTP_PROXY env: not set
+[2026-01-06 12:41:17] HTTPS_PROXY env: not set
+[2026-01-06 12:41:17] Query from $_GET: [F. Calimag]
+[2026-01-06 12:41:17] Search query: [F. Calimag, Philippines]
+[2026-01-06 12:41:17] URL: https://nominatim.openstreetmap.org/search?q=F.+Calimag%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-06 12:41:17] Executing cURL...
+[2026-01-06 12:41:19] HTTP Code: 200
+[2026-01-06 12:41:19] cURL Error: none
+[2026-01-06 12:41:19] Results found: 1
+[2026-01-06 12:41:19] SUCCESS: 1 results
+[2026-01-06 12:41:19] Top result: Calimag, Ifugao, Cordillera Administrative Region, Philippines
+[2026-01-06 12:41:19] === GEOCODE REQUEST END ===
+[2026-01-06 12:41:28] === GEOCODE REQUEST START ===
+[2026-01-06 12:41:28] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=GMA%20calimag
+[2026-01-06 12:41:28] QUERY_STRING: q=GMA%20calimag
+[2026-01-06 12:41:28] HTTP_PROXY env: not set
+[2026-01-06 12:41:28] HTTPS_PROXY env: not set
+[2026-01-06 12:41:28] Query from $_GET: [GMA calimag]
+[2026-01-06 12:41:28] Search query: [GMA calimag, Philippines]
+[2026-01-06 12:41:28] URL: https://nominatim.openstreetmap.org/search?q=GMA+calimag%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-06 12:41:28] Executing cURL...
+[2026-01-06 12:41:31] HTTP Code: 200
+[2026-01-06 12:41:31] cURL Error: none
+[2026-01-06 12:41:31] Results found: 1
+[2026-01-06 12:41:31] SUCCESS: 1 results
+[2026-01-06 12:41:31] Top result: GMA Building, Congressional Road, Poblacion 1, General Mariano Alvarez, Cavite, Calabarzon, 4117, Philippines
+[2026-01-06 12:41:31] === GEOCODE REQUEST END ===
+[2026-01-09 09:45:49] === GEOCODE REQUEST START ===
+[2026-01-09 09:45:49] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=Putatan%20Muntinlupa
+[2026-01-09 09:45:49] QUERY_STRING: q=Putatan%20Muntinlupa
+[2026-01-09 09:45:49] HTTP_PROXY env: not set
+[2026-01-09 09:45:49] HTTPS_PROXY env: http://
+[2026-01-09 09:45:49] Query from $_GET: [Putatan Muntinlupa]
+[2026-01-09 09:45:49] Search query: [Putatan Muntinlupa, Philippines]
+[2026-01-09 09:45:49] URL: https://nominatim.openstreetmap.org/search?q=Putatan+Muntinlupa%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-09 09:45:49] Executing cURL...
+[2026-01-09 09:45:50] HTTP Code: 200
+[2026-01-09 09:45:50] cURL Error: none
+[2026-01-09 09:45:50] Results found: 1
+[2026-01-09 09:45:50] SUCCESS: 1 results
+[2026-01-09 09:45:50] Top result: Putatan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, Philippines
+[2026-01-09 09:45:50] === GEOCODE REQUEST END ===
+[2026-01-09 09:47:17] === GEOCODE REQUEST START ===
+[2026-01-09 09:47:17] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=Putatan%20Muntinlupa
+[2026-01-09 09:47:17] QUERY_STRING: q=Putatan%20Muntinlupa
+[2026-01-09 09:47:17] HTTP_PROXY env: not set
+[2026-01-09 09:47:17] HTTPS_PROXY env: not set
+[2026-01-09 09:47:17] Query from $_GET: [Putatan Muntinlupa]
+[2026-01-09 09:47:17] Search query: [Putatan Muntinlupa, Philippines]
+[2026-01-09 09:47:17] URL: https://nominatim.openstreetmap.org/search?q=Putatan+Muntinlupa%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-09 09:47:17] Executing cURL...
+[2026-01-09 09:47:17] HTTP Code: 200
+[2026-01-09 09:47:17] cURL Error: none
+[2026-01-09 09:47:17] Results found: 1
+[2026-01-09 09:47:17] SUCCESS: 1 results
+[2026-01-09 09:47:17] Top result: Putatan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, Philippines
+[2026-01-09 09:47:17] === GEOCODE REQUEST END ===
+[2026-01-09 09:49:08] === GEOCODE REQUEST START ===
+[2026-01-09 09:49:08] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=putatan
+[2026-01-09 09:49:08] QUERY_STRING: q=putatan
+[2026-01-09 09:49:08] HTTP_PROXY env: not set
+[2026-01-09 09:49:08] HTTPS_PROXY env: not set
+[2026-01-09 09:49:08] Query from $_GET: [putatan]
+[2026-01-09 09:49:08] Search query: [putatan, Philippines]
+[2026-01-09 09:49:08] URL: https://nominatim.openstreetmap.org/search?q=putatan%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-09 09:49:08] Executing cURL...
+[2026-01-09 09:49:08] HTTP Code: 200
+[2026-01-09 09:49:08] cURL Error: none
+[2026-01-09 09:49:08] Results found: 1
+[2026-01-09 09:49:08] SUCCESS: 1 results
+[2026-01-09 09:49:08] Top result: Putatan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, Philippines
+[2026-01-09 09:49:08] === GEOCODE REQUEST END ===
+[2026-01-09 12:35:41] === GEOCODE REQUEST START ===
+[2026-01-09 12:35:41] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=Putatan
+[2026-01-09 12:35:41] QUERY_STRING: q=Putatan
+[2026-01-09 12:35:41] HTTP_PROXY env: not set
+[2026-01-09 12:35:41] HTTPS_PROXY env: not set
+[2026-01-09 12:35:41] Query from $_GET: [Putatan]
+[2026-01-09 12:35:41] Search query: [Putatan, Philippines]
+[2026-01-09 12:35:41] URL: https://nominatim.openstreetmap.org/search?q=Putatan%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-09 12:35:41] Executing cURL...
+[2026-01-09 12:35:42] HTTP Code: 200
+[2026-01-09 12:35:42] cURL Error: none
+[2026-01-09 12:35:42] Results found: 1
+[2026-01-09 12:35:42] SUCCESS: 1 results
+[2026-01-09 12:35:42] Top result: Putatan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, Philippines
+[2026-01-09 12:35:42] === GEOCODE REQUEST END ===
+[2026-01-09 12:35:50] === GEOCODE REQUEST START ===
+[2026-01-09 12:35:50] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=Alabang
+[2026-01-09 12:35:50] QUERY_STRING: q=Alabang
+[2026-01-09 12:35:50] HTTP_PROXY env: not set
+[2026-01-09 12:35:50] HTTPS_PROXY env: not set
+[2026-01-09 12:35:50] Query from $_GET: [Alabang]
+[2026-01-09 12:35:50] Search query: [Alabang, Philippines]
+[2026-01-09 12:35:50] URL: https://nominatim.openstreetmap.org/search?q=Alabang%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-09 12:35:50] Executing cURL...
+[2026-01-09 12:35:50] HTTP Code: 200
+[2026-01-09 12:35:50] cURL Error: none
+[2026-01-09 12:35:50] Results found: 3
+[2026-01-09 12:35:50] SUCCESS: 3 results
+[2026-01-09 12:35:50] Top result: Alabang, Muntinlupa District 2, Muntinlupa, Southern Manila District, Metro Manila, 1781, Philippines
+[2026-01-09 12:35:50] === GEOCODE REQUEST END ===
+[2026-01-10 15:39:59] === GEOCODE REQUEST START ===
+[2026-01-10 15:39:59] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=Makati
+[2026-01-10 15:39:59] QUERY_STRING: q=Makati
+[2026-01-10 15:39:59] HTTP_PROXY env: not set
+[2026-01-10 15:39:59] HTTPS_PROXY env: http://
+[2026-01-10 15:39:59] Query from $_GET: [Makati]
+[2026-01-10 15:39:59] Search query: [Makati, Philippines]
+[2026-01-10 15:39:59] URL: https://nominatim.openstreetmap.org/search?q=Makati%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-10 15:39:59] Executing cURL...
+[2026-01-10 15:40:00] HTTP Code: 200
+[2026-01-10 15:40:00] cURL Error: none
+[2026-01-10 15:40:00] Results found: 1
+[2026-01-10 15:40:00] SUCCESS: 1 results
+[2026-01-10 15:40:00] Top result: Makati, Southern Manila District, Metro Manila, Philippines
+[2026-01-10 15:40:00] === GEOCODE REQUEST END ===
+[2026-01-10 15:49:38] === GEOCODE REQUEST START ===
+[2026-01-10 15:49:38] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=makati
+[2026-01-10 15:49:38] QUERY_STRING: q=makati
+[2026-01-10 15:49:38] HTTP_PROXY env: not set
+[2026-01-10 15:49:38] HTTPS_PROXY env: not set
+[2026-01-10 15:49:38] Query from $_GET: [makati]
+[2026-01-10 15:49:38] Search query: [makati, Philippines]
+[2026-01-10 15:49:38] URL: https://nominatim.openstreetmap.org/search?q=makati%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-10 15:49:38] Executing cURL...
+[2026-01-10 15:49:38] HTTP Code: 200
+[2026-01-10 15:49:38] cURL Error: none
+[2026-01-10 15:49:38] Results found: 1
+[2026-01-10 15:49:38] SUCCESS: 1 results
+[2026-01-10 15:49:38] Top result: Makati, Southern Manila District, Metro Manila, Philippines
+[2026-01-10 15:49:38] === GEOCODE REQUEST END ===
+[2026-01-10 16:26:46] === GEOCODE REQUEST START ===
+[2026-01-10 16:26:46] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=BGC
+[2026-01-10 16:26:46] QUERY_STRING: q=BGC
+[2026-01-10 16:26:46] HTTP_PROXY env: not set
+[2026-01-10 16:26:46] HTTPS_PROXY env: not set
+[2026-01-10 16:26:46] Query from $_GET: [BGC]
+[2026-01-10 16:26:46] Search query: [BGC, Philippines]
+[2026-01-10 16:26:46] URL: https://nominatim.openstreetmap.org/search?q=BGC%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-10 16:26:46] Executing cURL...
+[2026-01-10 16:26:47] HTTP Code: 200
+[2026-01-10 16:26:47] cURL Error: none
+[2026-01-10 16:26:47] Results found: 5
+[2026-01-10 16:26:47] SUCCESS: 5 results
+[2026-01-10 16:26:47] Top result: BGC, McKinley Parkway, Fort Bonifacio, Taguig District 2, Taguig, Southern Manila District, Metro Manila, 1634, Philippines
+[2026-01-10 16:26:47] === GEOCODE REQUEST END ===
+[2026-01-11 03:36:02] === GEOCODE REQUEST START ===
+[2026-01-11 03:36:02] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=tunasan%20muntinlupa
+[2026-01-11 03:36:02] QUERY_STRING: q=tunasan%20muntinlupa
+[2026-01-11 03:36:02] HTTP_PROXY env: not set
+[2026-01-11 03:36:02] HTTPS_PROXY env: http://
+[2026-01-11 03:36:02] Query from $_GET: [tunasan muntinlupa]
+[2026-01-11 03:36:02] Search query: [tunasan muntinlupa, Philippines]
+[2026-01-11 03:36:02] URL: https://nominatim.openstreetmap.org/search?q=tunasan+muntinlupa%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-11 03:36:02] Executing cURL...
+[2026-01-11 03:36:07] HTTP Code: 200
+[2026-01-11 03:36:07] cURL Error: none
+[2026-01-11 03:36:07] Results found: 4
+[2026-01-11 03:36:07] SUCCESS: 4 results
+[2026-01-11 03:36:07] Top result: Pepsi Cola Philippines Inc., Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, Philippines
+[2026-01-11 03:36:07] === GEOCODE REQUEST END ===
+[2026-01-11 03:36:24] === GEOCODE REQUEST START ===
+[2026-01-11 03:36:24] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=Parkhomes%20tunasan
+[2026-01-11 03:36:24] QUERY_STRING: q=Parkhomes%20tunasan
+[2026-01-11 03:36:24] HTTP_PROXY env: not set
+[2026-01-11 03:36:24] HTTPS_PROXY env: not set
+[2026-01-11 03:36:24] Query from $_GET: [Parkhomes tunasan]
+[2026-01-11 03:36:24] Search query: [Parkhomes tunasan, Philippines]
+[2026-01-11 03:36:24] URL: https://nominatim.openstreetmap.org/search?q=Parkhomes+tunasan%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-11 03:36:24] Executing cURL...
+[2026-01-11 03:36:32] HTTP Code: 200
+[2026-01-11 03:36:32] cURL Error: none
+[2026-01-11 03:36:32] Results found: 4
+[2026-01-11 03:36:32] SUCCESS: 4 results
+[2026-01-11 03:36:32] Top result: Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines
+[2026-01-11 03:36:32] === GEOCODE REQUEST END ===
+[2026-01-11 17:15:58] === GEOCODE REQUEST START ===
+[2026-01-11 17:15:58] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=Poblacion%20Muntinlupa
+[2026-01-11 17:15:58] QUERY_STRING: q=Poblacion%20Muntinlupa
+[2026-01-11 17:15:58] HTTP_PROXY env: not set
+[2026-01-11 17:15:58] HTTPS_PROXY env: http://
+[2026-01-11 17:15:58] Query from $_GET: [Poblacion Muntinlupa]
+[2026-01-11 17:15:58] Search query: [Poblacion Muntinlupa, Philippines]
+[2026-01-11 17:15:58] URL: https://nominatim.openstreetmap.org/search?q=Poblacion+Muntinlupa%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-11 17:15:58] Executing cURL...
+[2026-01-11 17:16:00] HTTP Code: 200
+[2026-01-11 17:16:00] cURL Error: none
+[2026-01-11 17:16:00] Results found: 5
+[2026-01-11 17:16:00] SUCCESS: 5 results
+[2026-01-11 17:16:00] Top result: C. Teehankee Street, Katarungan Village, Poblacion, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1776, Philippines
+[2026-01-11 17:16:00] === GEOCODE REQUEST END ===
+[2026-01-12 04:27:49] === GEOCODE REQUEST START ===
+[2026-01-12 04:27:49] REQUEST_URI: /RENTCONNECT(2)/functions/landlord_f/geocode.php?q=7C%20compound%20alabang
+[2026-01-12 04:27:49] QUERY_STRING: q=7C%20compound%20alabang
+[2026-01-12 04:27:49] HTTP_PROXY env: not set
+[2026-01-12 04:27:49] HTTPS_PROXY env: http://
+[2026-01-12 04:27:49] Query from $_GET: [7C compound alabang]
+[2026-01-12 04:27:49] Search query: [7C compound alabang, Philippines]
+[2026-01-12 04:27:49] URL: https://nominatim.openstreetmap.org/search?q=7C+compound+alabang%2C+Philippines&format=json&addressdetails=1&limit=5
+[2026-01-12 04:27:49] Executing cURL...
+[2026-01-12 04:27:53] HTTP Code: 200
+[2026-01-12 04:27:53] cURL Error: none
+[2026-01-12 04:27:53] Results found: 1
+[2026-01-12 04:27:53] SUCCESS: 1 results
+[2026-01-12 04:27:53] Top result: 7C Compound, Alabang, Muntinlupa District 2, Muntinlupa, Southern Manila District, Metro Manila, 1781, Philippines
+[2026-01-12 04:27:53] === GEOCODE REQUEST END ===

@@ -1,4 +1,4 @@
-// assets/scripts/index.js - RentConnect Main JavaScript (FIXED VERSION)
+// assets/scripts/index.js - RentConnect Main JavaScript (WITH TERMS & AGREEMENTS)
 
 // ==================== GLOBAL VARIABLES ====================
 let currentRole = ''; // Track whether user logs in as tenant or landlord
@@ -23,6 +23,7 @@ function closeSignupModal() {
     document.getElementById('signupRole').value = '';
     document.getElementById('signupPassword').value = '';
     document.getElementById('confirmPassword').value = '';
+    document.getElementById('agreeTerms').checked = false;
 }
 
 // Open Role Login Modal
@@ -40,6 +41,23 @@ function closeRoleModal() {
     document.getElementById('loginEmail').value = '';
     document.getElementById('loginPassword').value = '';
     currentRole = '';
+}
+
+// Terms and Privacy Modal Functions
+function openTermsModal() {
+    document.getElementById('termsModal').classList.add('active');
+}
+
+function closeTermsModal() {
+    document.getElementById('termsModal').classList.remove('active');
+}
+
+function openPrivacyModal() {
+    document.getElementById('privacyModal').classList.add('active');
+}
+
+function closePrivacyModal() {
+    document.getElementById('privacyModal').classList.remove('active');
 }
 
 // Scroll to Cards Section
@@ -98,9 +116,30 @@ function validateEmail(email) {
     };
 }
 
+// Validate name (only letters and spaces allowed)
+function validateName(name, fieldName) {
+    const namePattern = /^[a-zA-Z\s]+$/;
+    
+    if (!namePattern.test(name)) {
+        return {
+            isValid: false,
+            message: `⚠️ ${fieldName} should contain only letters and spaces`
+        };
+    }
+    
+    if (name.trim().length < 2) {
+        return {
+            isValid: false,
+            message: `⚠️ ${fieldName} must be at least 2 characters long`
+        };
+    }
+    
+    return { isValid: true, message: '' };
+}
+
 // ==================== AUTHENTICATION FUNCTIONS ====================
 
-// Registration Handler - FIXED VERSION
+// Registration Handler - WITH TERMS VALIDATION
 async function handleSignup(event) {
     event.preventDefault();
     
@@ -118,6 +157,18 @@ async function handleSignup(event) {
     const confirmPassword = document.getElementById('confirmPassword').value;
 
     // Validation
+    const firstNameValidation = validateName(firstName, 'First Name');
+    if (!firstNameValidation.isValid) {
+        alert(firstNameValidation.message);
+        return;
+    }
+    
+    const lastNameValidation = validateName(lastName, 'Last Name');
+    if (!lastNameValidation.isValid) {
+        alert(lastNameValidation.message);
+        return;
+    }
+
     const emailValidation = validateEmail(email);
     if (!emailValidation.isValid) {
         alert(emailValidation.message);
@@ -138,6 +189,13 @@ async function handleSignup(event) {
     const contactValidation = validateContactNumber(contact);
     if (!contactValidation.isValid) {
         alert(contactValidation.message);
+        return;
+    }
+
+    // Check if terms are agreed - NEW VALIDATION
+    const agreeTerms = document.getElementById('agreeTerms').checked;
+    if (!agreeTerms) {
+        alert('⚠️ Please agree to the Terms of Service and Privacy Policy to continue.');
         return;
     }
 
@@ -187,7 +245,7 @@ async function handleSignup(event) {
 
         if (result.success) {
             alert(`✅ Account created successfully! Welcome, ${firstName}! Please log in to continue.`);
-            closeSignupModal(); // This now clears all fields
+            closeSignupModal(); // This now clears all fields including terms checkbox
             
             // Optionally scroll to login cards
             setTimeout(() => {
@@ -293,7 +351,7 @@ async function handleLogin(event) {
                 return;
             }
 
-            alert(`✅ Welcome back, ${result.user.first_name}!`);
+            alert(`Welcome back, ${result.user.first_name}!`);
             closeRoleModal();
             
             // Redirect to appropriate dashboard
@@ -303,13 +361,13 @@ async function handleLogin(event) {
         } else {
             // Handle specific error messages
             if (result.message.includes('not found')) {
-                alert('❌ No account found with this email. Please sign up first.');
+                alert('No account found with this email. Please sign up first.');
             } else if (result.message.includes('password')) {
-                alert('❌ Incorrect password. Please try again.');
+                alert('Incorrect password. Please try again.');
             } else if (result.message.includes('role')) {
                 alert(`❌ ${result.message}`);
             } else {
-                alert(`❌ Login failed: ${result.message}`);
+                alert(`Login failed: ${result.message}`);
             }
         }
         
@@ -359,6 +417,10 @@ window.onclick = (event) => {
             closeSignupModal(); // This will clear the form
         } else if (event.target.id === 'roleModal') {
             closeRoleModal(); // This will clear the login form
+        } else if (event.target.id === 'termsModal') {
+            closeTermsModal();
+        } else if (event.target.id === 'privacyModal') {
+            closePrivacyModal();
         }
         event.target.classList.remove('active');
     }
@@ -374,6 +436,10 @@ window.openSignupModal = openSignupModal;
 window.closeSignupModal = closeSignupModal;
 window.openRoleModal = openRoleModal;
 window.closeRoleModal = closeRoleModal;
+window.openTermsModal = openTermsModal;
+window.closeTermsModal = closeTermsModal;
+window.openPrivacyModal = openPrivacyModal;
+window.closePrivacyModal = closePrivacyModal;
 window.scrollToCards = scrollToCards;
 window.handleSignup = handleSignup;
 window.handleLogin = handleLogin;

@@ -1,5 +1,5 @@
 <?php
-// landlord_f/get_properties.php - Get Landlord's Properties
+// landlord_f/get_properties.php - Get Landlord's Properties (FIXED)
 
 // Start output buffering
 ob_start();
@@ -64,27 +64,42 @@ try {
         $photoStmt->execute();
         $photoResult = $photoStmt->get_result();
         
+        // FIX: Build photos array properly with clean paths
         $photos = [];
         while ($photoRow = $photoResult->fetch_assoc()) {
-            $photos[] = $photoRow['photo_path'];
+            // Clean the photo path before adding it
+            $photoPath = $photoRow['photo_path'];
+            
+            // Remove any colon suffix that might exist
+            if (strpos($photoPath, ':') !== false) {
+                $photoPath = explode(':', $photoPath)[0];
+            }
+            
+            // Ensure it's a string and trim whitespace
+            $photoPath = trim(strval($photoPath));
+            
+            // Only add non-empty paths
+            if (!empty($photoPath)) {
+                $photos[] = $photoPath;
+            }
         }
         $photoStmt->close();
         
         // Add property with photos and coordinates
         $properties[] = [
-            'id' => $row['id'],
-            'title' => $row['title'],
-            'type' => $row['type'],
+            'id' => intval($row['id']),
+            'title' => strval($row['title']),
+            'type' => strval($row['type']),
             'rent' => floatval($row['rent']),
             'bedrooms' => intval($row['bedrooms']),
             'bathrooms' => intval($row['bathrooms']),
             'area' => floatval($row['area']),
-            'address' => $row['address'],
+            'address' => strval($row['address']),
             'latitude' => $row['latitude'] ? floatval($row['latitude']) : null,
             'longitude' => $row['longitude'] ? floatval($row['longitude']) : null,
-            'description' => $row['description'],
-            'status' => $row['status'],
-            'photos' => $photos,
+            'description' => strval($row['description']),
+            'status' => strval($row['status']),
+            'photos' => $photos, // Clean photos array
             'createdAt' => $row['created_at'],
             'updatedAt' => $row['updated_at']
         ];
@@ -93,18 +108,22 @@ try {
     $stmt->close();
     $conn->close();
     
+    // FIX: Use proper JSON flags to prevent encoding issues
     ob_clean();
     echo json_encode([
         'success' => true,
         'properties' => $properties,
         'count' => count($properties)
-    ], JSON_UNESCAPED_UNICODE);
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_NUMERIC_CHECK);
     ob_end_flush();
     exit;
     
 } catch (Exception $e) {
     if (isset($stmt)) $stmt->close();
+    if (isset($photoStmt)) $photoStmt->close();
     if (isset($conn)) $conn->close();
+    
+    error_log('Get properties error: ' . $e->getMessage());
     
     ob_clean();
     echo json_encode([

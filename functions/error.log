@@ -1,359 +1,265 @@
-[02-Dec-2025 11:19:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[02-Dec-2025 11:19:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[02-Dec-2025 11:19:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[02-Dec-2025 11:25:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[02-Dec-2025 11:25:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[02-Dec-2025 11:25:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[02-Dec-2025 11:25:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[02-Dec-2025 11:25:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[02-Dec-2025 11:25:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[02-Dec-2025 11:26:01 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[02-Dec-2025 11:26:01 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[02-Dec-2025 11:26:01 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[02-Dec-2025 11:30:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[02-Dec-2025 11:30:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[02-Dec-2025 11:30:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[02-Dec-2025 11:31:42 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[02-Dec-2025 11:31:42 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[02-Dec-2025 11:31:42 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[02-Dec-2025 11:31:42 Asia/Manila] === Profile Picture Upload Debug ===
-[02-Dec-2025 11:31:42 Asia/Manila] User ID: 1
-[02-Dec-2025 11:31:42 Asia/Manila] POST data: Array
-(
-)
-
-[02-Dec-2025 11:31:42 Asia/Manila] FILES data: Array
-(
-)
-
-[02-Dec-2025 11:31:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[02-Dec-2025 11:31:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[02-Dec-2025 11:31:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[02-Dec-2025 11:31:53 Asia/Manila] === Profile Picture Upload Debug ===
-[02-Dec-2025 11:31:53 Asia/Manila] User ID: 1
-[02-Dec-2025 11:31:53 Asia/Manila] POST data: Array
-(
-)
-
-[02-Dec-2025 11:31:53 Asia/Manila] FILES data: Array
-(
-    [profile_picture] => Array
-        (
-            [name] => rain2.jpg
-            [full_path] => rain2.jpg
-            [type] => image/jpeg
-            [tmp_name] => C:\xampp\tmp\php88A6.tmp
-            [error] => 0
-            [size] => 349043
-        )
-
-)
-
-[02-Dec-2025 11:31:53 Asia/Manila] Upload directory: C:\xampp\htdocs\RENTCONNECT(2)\uploads\profiles
-[02-Dec-2025 11:31:53 Asia/Manila] Attempting to save to: ../uploads/profiles/profile_1_692e5da9863eb.jpg
-[02-Dec-2025 11:31:53 Asia/Manila] File saved successfully to: ../uploads/profiles/profile_1_692e5da9863eb.jpg
-[02-Dec-2025 11:31:53 Asia/Manila] Database updated successfully
-[02-Dec-2025 11:32:12 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[02-Dec-2025 11:32:12 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[02-Dec-2025 11:32:12 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[02-Dec-2025 11:32:12 Asia/Manila] === Profile Picture Upload Debug ===
-[02-Dec-2025 11:32:12 Asia/Manila] User ID: 1
-[02-Dec-2025 11:32:12 Asia/Manila] POST data: Array
-(
-)
-
-[02-Dec-2025 11:32:12 Asia/Manila] FILES data: Array
-(
-    [profile_picture] => Array
-        (
-            [name] => 212b6778-88d3-4787-ad2e-a4f07e373ca4.jpg
-            [full_path] => 212b6778-88d3-4787-ad2e-a4f07e373ca4.jpg
-            [type] => image/jpeg
-            [tmp_name] => C:\xampp\tmp\phpD31D.tmp
-            [error] => 0
-            [size] => 810816
-        )
-
-)
-
-[02-Dec-2025 11:32:12 Asia/Manila] Upload directory: C:\xampp\htdocs\RENTCONNECT(2)\uploads\profiles
-[02-Dec-2025 11:32:12 Asia/Manila] Attempting to save to: ../uploads/profiles/profile_1_692e5dbc964bc.jpg
-[02-Dec-2025 11:32:12 Asia/Manila] File saved successfully to: ../uploads/profiles/profile_1_692e5dbc964bc.jpg
-[02-Dec-2025 11:32:12 Asia/Manila] Database updated successfully
-[02-Dec-2025 11:32:12 Asia/Manila] Deleted old picture: uploads/profiles/profile_1_692e5da9863eb.jpg
-[02-Dec-2025 11:33:03 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[02-Dec-2025 11:33:03 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[02-Dec-2025 11:33:03 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[02-Dec-2025 11:33:06 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[02-Dec-2025 11:33:06 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[02-Dec-2025 11:33:06 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:12:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:12:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:12:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:12:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:12:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:12:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:12:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:12:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:12:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:12:58 Asia/Manila] === Profile Picture Upload Debug ===
-[03-Dec-2025 21:12:58 Asia/Manila] User ID: 1
-[03-Dec-2025 21:12:58 Asia/Manila] POST data: Array
-(
-)
-
-[03-Dec-2025 21:12:58 Asia/Manila] FILES data: Array
-(
-    [profile_picture] => Array
-        (
-            [name] => 212b6778-88d3-4787-ad2e-a4f07e373ca4.jpg
-            [full_path] => 212b6778-88d3-4787-ad2e-a4f07e373ca4.jpg
-            [type] => image/jpeg
-            [tmp_name] => C:\xampp\tmp\phpE44C.tmp
-            [error] => 0
-            [size] => 810816
-        )
-
-)
-
-[03-Dec-2025 21:12:58 Asia/Manila] Upload directory: C:\xampp\htdocs\RENTCONNECT(2)\uploads\profiles
-[03-Dec-2025 21:12:58 Asia/Manila] Attempting to save to: ../uploads/profiles/profile_1_6930375a0c7f1.jpg
-[03-Dec-2025 21:12:58 Asia/Manila] File saved successfully to: ../uploads/profiles/profile_1_6930375a0c7f1.jpg
-[03-Dec-2025 21:12:58 Asia/Manila] Database updated successfully
-[03-Dec-2025 21:12:58 Asia/Manila] Deleted old picture: uploads/profiles/profile_1_692e5dbc964bc.jpg
-[03-Dec-2025 21:13:01 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:13:01 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:13:01 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:13:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:13:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:13:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:13:47 Asia/Manila] === Profile Picture Upload Debug ===
-[03-Dec-2025 21:13:47 Asia/Manila] User ID: 1
-[03-Dec-2025 21:13:47 Asia/Manila] POST data: Array
-(
-)
-
-[03-Dec-2025 21:13:47 Asia/Manila] FILES data: Array
-(
-    [profile_picture] => Array
-        (
-            [name] => shapes.avif
-            [full_path] => shapes.avif
-            [type] => image/avif
-            [tmp_name] => C:\xampp\tmp\phpA694.tmp
-            [error] => 0
-            [size] => 26329
-        )
-
-)
-
-[03-Dec-2025 21:13:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:13:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:13:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:13:55 Asia/Manila] === Profile Picture Upload Debug ===
-[03-Dec-2025 21:13:55 Asia/Manila] User ID: 1
-[03-Dec-2025 21:13:55 Asia/Manila] POST data: Array
-(
-)
-
-[03-Dec-2025 21:13:55 Asia/Manila] FILES data: Array
-(
-    [profile_picture] => Array
-        (
-            [name] => color.jpg
-            [full_path] => color.jpg
-            [type] => image/jpeg
-            [tmp_name] => C:\xampp\tmp\phpC548.tmp
-            [error] => 0
-            [size] => 185839
-        )
-
-)
-
-[03-Dec-2025 21:13:55 Asia/Manila] Upload directory: C:\xampp\htdocs\RENTCONNECT(2)\uploads\profiles
-[03-Dec-2025 21:13:55 Asia/Manila] Attempting to save to: ../uploads/profiles/profile_1_693037938ce54.jpg
-[03-Dec-2025 21:13:55 Asia/Manila] File saved successfully to: ../uploads/profiles/profile_1_693037938ce54.jpg
-[03-Dec-2025 21:13:55 Asia/Manila] Database updated successfully
-[03-Dec-2025 21:13:55 Asia/Manila] Deleted old picture: uploads/profiles/profile_1_6930375a0c7f1.jpg
-[03-Dec-2025 21:13:59 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:13:59 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:13:59 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:16:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:16:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:16:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:16:02 Asia/Manila] === Profile Picture Upload Debug ===
-[03-Dec-2025 21:16:02 Asia/Manila] User ID: 1
-[03-Dec-2025 21:16:02 Asia/Manila] POST data: Array
-(
-)
-
-[03-Dec-2025 21:16:02 Asia/Manila] FILES data: Array
-(
-    [profile_picture] => Array
-        (
-            [name] => 212b6778-88d3-4787-ad2e-a4f07e373ca4.jpg
-            [full_path] => 212b6778-88d3-4787-ad2e-a4f07e373ca4.jpg
-            [type] => image/jpeg
-            [tmp_name] => C:\xampp\tmp\phpB5DE.tmp
-            [error] => 0
-            [size] => 810816
-        )
-
-)
-
-[03-Dec-2025 21:16:02 Asia/Manila] Upload directory: C:\xampp\htdocs\RENTCONNECT(2)\uploads\profiles
-[03-Dec-2025 21:16:02 Asia/Manila] Attempting to save to: ../uploads/profiles/profile_1_69303812acb90.jpg
-[03-Dec-2025 21:16:02 Asia/Manila] File saved successfully to: ../uploads/profiles/profile_1_69303812acb90.jpg
-[03-Dec-2025 21:16:02 Asia/Manila] Database updated successfully
-[03-Dec-2025 21:16:02 Asia/Manila] Deleted old picture: uploads/profiles/profile_1_693037938ce54.jpg
-[03-Dec-2025 21:16:23 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:16:23 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:16:23 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:22:43 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:22:43 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:22:43 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:22:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:22:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:22:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:22:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:22:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:22:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:22:53 Asia/Manila] === Profile Picture Upload Debug ===
-[03-Dec-2025 21:22:53 Asia/Manila] User ID: 1
-[03-Dec-2025 21:22:53 Asia/Manila] POST data: Array
-(
-)
-
-[03-Dec-2025 21:22:53 Asia/Manila] FILES data: Array
-(
-    [profile_picture] => Array
-        (
-            [name] => color.jpg
-            [full_path] => color.jpg
-            [type] => image/jpeg
-            [tmp_name] => C:\xampp\tmp\phpF8D6.tmp
-            [error] => 0
-            [size] => 185839
-        )
-
-)
-
-[03-Dec-2025 21:22:53 Asia/Manila] Upload directory: C:\xampp\htdocs\RENTCONNECT(2)\uploads\profiles
-[03-Dec-2025 21:22:53 Asia/Manila] Attempting to save to: ../uploads/profiles/profile_1_693039ad163dd.jpg
-[03-Dec-2025 21:22:53 Asia/Manila] File saved successfully to: ../uploads/profiles/profile_1_693039ad163dd.jpg
-[03-Dec-2025 21:22:53 Asia/Manila] Database updated successfully
-[03-Dec-2025 21:22:53 Asia/Manila] Deleted old picture: uploads/profiles/profile_1_69303812acb90.jpg
-[03-Dec-2025 21:28:28 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:28:28 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:28:28 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:28:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:28:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:28:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:28:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:28:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:28:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:29:04 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:29:04 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:29:04 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:29:04 Asia/Manila] === Profile Picture Upload Debug ===
-[03-Dec-2025 21:29:04 Asia/Manila] User ID: 1
-[03-Dec-2025 21:29:04 Asia/Manila] POST data: Array
-(
-)
-
-[03-Dec-2025 21:29:04 Asia/Manila] FILES data: Array
-(
-    [profile_picture] => Array
-        (
-            [name] => color.jpg
-            [full_path] => color.jpg
-            [type] => image/jpeg
-            [tmp_name] => C:\xampp\tmp\phpA2AC.tmp
-            [error] => 0
-            [size] => 185839
-        )
-
-)
-
-[03-Dec-2025 21:29:04 Asia/Manila] Upload directory: C:\xampp\htdocs\RENTCONNECT(2)\uploads\profiles
-[03-Dec-2025 21:29:04 Asia/Manila] Attempting to save to: ../uploads/profiles/profile_1_69303b202be56.jpg
-[03-Dec-2025 21:29:04 Asia/Manila] File saved successfully to: ../uploads/profiles/profile_1_69303b202be56.jpg
-[03-Dec-2025 21:29:04 Asia/Manila] Database updated successfully
-[03-Dec-2025 21:29:04 Asia/Manila] Deleted old picture: uploads/profiles/profile_1_693039ad163dd.jpg
-[03-Dec-2025 21:29:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:29:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:29:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:29:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:29:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:29:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:29:44 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:29:44 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:29:44 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:29:44 Asia/Manila] === Profile Picture Upload Debug ===
-[03-Dec-2025 21:29:44 Asia/Manila] User ID: 1
-[03-Dec-2025 21:29:44 Asia/Manila] POST data: Array
-(
-)
-
-[03-Dec-2025 21:29:44 Asia/Manila] FILES data: Array
-(
-    [profile_picture] => Array
-        (
-            [name] => ca876415-53b5-45b5-a868-ec924e067128.jpg
-            [full_path] => ca876415-53b5-45b5-a868-ec924e067128.jpg
-            [type] => image/jpeg
-            [tmp_name] => C:\xampp\tmp\php3FD7.tmp
-            [error] => 0
-            [size] => 305179
-        )
-
-)
-
-[03-Dec-2025 21:29:44 Asia/Manila] Upload directory: C:\xampp\htdocs\RENTCONNECT(2)\uploads\profiles
-[03-Dec-2025 21:29:44 Asia/Manila] Attempting to save to: ../uploads/profiles/profile_1_69303b486560c.jpg
-[03-Dec-2025 21:29:44 Asia/Manila] File saved successfully to: ../uploads/profiles/profile_1_69303b486560c.jpg
-[03-Dec-2025 21:29:44 Asia/Manila] Database updated successfully
-[03-Dec-2025 21:29:44 Asia/Manila] Deleted old picture: uploads/profiles/profile_1_69303b202be56.jpg
-[03-Dec-2025 21:32:59 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:32:59 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:32:59 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:33:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:33:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:33:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:33:11 Asia/Manila] === Profile Picture Upload Debug ===
-[03-Dec-2025 21:33:11 Asia/Manila] User ID: 1
-[03-Dec-2025 21:33:11 Asia/Manila] POST data: Array
-(
-)
-
-[03-Dec-2025 21:33:11 Asia/Manila] FILES data: Array
-(
-    [profile_picture] => Array
-        (
-            [name] => ca876415-53b5-45b5-a868-ec924e067128.jpg
-            [full_path] => ca876415-53b5-45b5-a868-ec924e067128.jpg
-            [type] => image/jpeg
-            [tmp_name] => C:\xampp\tmp\php6786.tmp
-            [error] => 0
-            [size] => 305179
-        )
-
-)
-
-[03-Dec-2025 21:33:11 Asia/Manila] Upload directory: C:\xampp\htdocs\RENTCONNECT(2)\uploads\profiles
-[03-Dec-2025 21:33:11 Asia/Manila] Attempting to save to: ../uploads/profiles/profile_1_69303c171fa14.jpg
-[03-Dec-2025 21:33:11 Asia/Manila] File saved successfully to: ../uploads/profiles/profile_1_69303c171fa14.jpg
-[03-Dec-2025 21:33:11 Asia/Manila] Database updated successfully
-[03-Dec-2025 21:33:11 Asia/Manila] Deleted old picture: uploads/profiles/profile_1_69303b486560c.jpg
-[03-Dec-2025 21:33:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:33:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:33:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:44:28 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:44:28 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:44:28 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:44:39 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:44:39 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:44:39 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
-[03-Dec-2025 21:44:42 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 21
-[03-Dec-2025 21:44:42 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 22
-[03-Dec-2025 21:44:42 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 23
+[10-Jan-2026 22:40:53 Asia/Manila] === SAVE PROPERTY DEBUG ===
+[10-Jan-2026 22:40:53 Asia/Manila] Title: AWOwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaaaAWOwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+[10-Jan-2026 22:40:53 Asia/Manila] Address: [Makati, Southern Manila District, Metro Manila, Philippines]
+[10-Jan-2026 22:40:53 Asia/Manila] Address length: 59
+[10-Jan-2026 22:40:53 Asia/Manila] Latitude: 14.5567949
+[10-Jan-2026 22:40:53 Asia/Manila] Longitude: 121.0211226
+[10-Jan-2026 22:40:53 Asia/Manila] Executing INSERT query...
+[10-Jan-2026 22:40:53 Asia/Manila] Property saved with ID: 5
+[10-Jan-2026 22:40:53 Asia/Manila] Address saved in DB: [Makati, Southern Manila District, Metro Manila, Philippines]
+[10-Jan-2026 22:40:53 Asia/Manila] Processing 1 photos...
+[10-Jan-2026 22:40:53 Asia/Manila] Photo saved: uploads/properties/property_5_696264f52f03d.jpg
+[10-Jan-2026 22:40:53 Asia/Manila] Total photos uploaded: 1
+[10-Jan-2026 22:42:23 Asia/Manila] === SAVE PROPERTY DEBUG ===
+[10-Jan-2026 22:42:23 Asia/Manila] Title: WAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaaaAWOwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+[10-Jan-2026 22:42:23 Asia/Manila] Address: [Makati, Southern Manila District, Metro Manila, Philippines]
+[10-Jan-2026 22:42:23 Asia/Manila] Address length: 59
+[10-Jan-2026 22:42:23 Asia/Manila] Latitude: 14.523103595541
+[10-Jan-2026 22:42:23 Asia/Manila] Longitude: 121.03874530239
+[10-Jan-2026 22:42:23 Asia/Manila] Executing INSERT query...
+[10-Jan-2026 22:42:23 Asia/Manila] Property saved with ID: 6
+[10-Jan-2026 22:42:23 Asia/Manila] Address saved in DB: [Makati, Southern Manila District, Metro Manila, Philippines]
+[10-Jan-2026 22:42:23 Asia/Manila] Processing 1 photos...
+[10-Jan-2026 22:42:23 Asia/Manila] Photo saved: uploads/properties/property_6_6962654f52d1c.jpg
+[10-Jan-2026 22:42:23 Asia/Manila] Total photos uploaded: 1
+[10-Jan-2026 22:49:53 Asia/Manila] === SAVE PROPERTY DEBUG ===
+[10-Jan-2026 22:49:53 Asia/Manila] Title: aadfaag
+[10-Jan-2026 22:49:53 Asia/Manila] Address: [Makati, Southern Manila District, Metro Manila, Philippines]
+[10-Jan-2026 22:49:53 Asia/Manila] Address length: 59
+[10-Jan-2026 22:49:53 Asia/Manila] Latitude: 14.5567949
+[10-Jan-2026 22:49:53 Asia/Manila] Longitude: 121.0211226
+[10-Jan-2026 22:49:53 Asia/Manila] Executing INSERT query...
+[10-Jan-2026 22:49:53 Asia/Manila] Property saved with ID: 7
+[10-Jan-2026 22:49:53 Asia/Manila] Address saved in DB: [Makati, Southern Manila District, Metro Manila, Philippines]
+[10-Jan-2026 22:49:53 Asia/Manila] Processing 1 photos...
+[10-Jan-2026 22:49:53 Asia/Manila] Photo saved: uploads/properties/property_7_6962671184886.jpg
+[10-Jan-2026 22:49:53 Asia/Manila] Total photos uploaded: 1
+[10-Jan-2026 23:27:01 Asia/Manila] === SAVE PROPERTY DEBUG ===
+[10-Jan-2026 23:27:01 Asia/Manila] Title: HOUSE RENTAL IN ALABANG ILAYA
+[10-Jan-2026 23:27:01 Asia/Manila] Address: [BGC, McKinley Parkway, Fort Bonifacio, Taguig District 2, Taguig, Southern Manila District, Metro Manila, 1634, Philippines]
+[10-Jan-2026 23:27:01 Asia/Manila] Address length: 123
+[10-Jan-2026 23:27:01 Asia/Manila] Latitude: 14.5453984
+[10-Jan-2026 23:27:01 Asia/Manila] Longitude: 121.045997
+[10-Jan-2026 23:27:01 Asia/Manila] Executing INSERT query...
+[10-Jan-2026 23:27:01 Asia/Manila] Property saved with ID: 8
+[10-Jan-2026 23:27:01 Asia/Manila] Address saved in DB: [BGC, McKinley Parkway, Fort Bonifacio, Taguig District 2, Taguig, Southern Manila District, Metro Manila, 1634, Philippines]
+[10-Jan-2026 23:27:01 Asia/Manila] Processing 5 photos...
+[10-Jan-2026 23:27:01 Asia/Manila] Photo saved: uploads/properties/property_8_69626fc5055ba.jpg
+[10-Jan-2026 23:27:01 Asia/Manila] Photo saved: uploads/properties/property_8_69626fc505cbd.jpg
+[10-Jan-2026 23:27:01 Asia/Manila] Photo saved: uploads/properties/property_8_69626fc506262.jpg
+[10-Jan-2026 23:27:01 Asia/Manila] Photo saved: uploads/properties/property_8_69626fc507241.jpg
+[10-Jan-2026 23:27:01 Asia/Manila] Photo saved: uploads/properties/property_8_69626fc507732.jpg
+[10-Jan-2026 23:27:01 Asia/Manila] Total photos uploaded: 5
+[11-Jan-2026 10:37:29 Asia/Manila] === SAVE PROPERTY DEBUG ===
+[11-Jan-2026 10:37:29 Asia/Manila] Title: HOUSE RENTAL IN TUNASAN MUNTINLUPA
+[11-Jan-2026 10:37:29 Asia/Manila] Address: [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:37:29 Asia/Manila] Address length: 158
+[11-Jan-2026 10:37:29 Asia/Manila] Latitude: 14.374558
+[11-Jan-2026 10:37:29 Asia/Manila] Longitude: 121.0442694
+[11-Jan-2026 10:37:29 Asia/Manila] Executing INSERT query...
+[11-Jan-2026 10:37:29 Asia/Manila] Property saved with ID: 9
+[11-Jan-2026 10:37:29 Asia/Manila] Address saved in DB: [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:37:29 Asia/Manila] Processing 5 photos...
+[11-Jan-2026 10:37:29 Asia/Manila] Photo saved: uploads/properties/property_9_69630ce99fb68.jpg
+[11-Jan-2026 10:37:29 Asia/Manila] Photo saved: uploads/properties/property_9_69630ce9a14be.jpg
+[11-Jan-2026 10:37:29 Asia/Manila] Photo saved: uploads/properties/property_9_69630ce9a1eb1.jpg
+[11-Jan-2026 10:37:29 Asia/Manila] Photo saved: uploads/properties/property_9_69630ce9a2957.jpg
+[11-Jan-2026 10:37:29 Asia/Manila] Photo saved: uploads/properties/property_9_69630ce9a390b.jpg
+[11-Jan-2026 10:37:29 Asia/Manila] Total photos uploaded: 5
+[11-Jan-2026 10:44:06 Asia/Manila] === UPDATE PROPERTY DEBUG ===
+[11-Jan-2026 10:44:06 Asia/Manila] Property ID: 9
+[11-Jan-2026 10:44:06 Asia/Manila] Address received: [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:44:06 Asia/Manila] Address length: 158
+[11-Jan-2026 10:44:06 Asia/Manila] Executing query with address: [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:44:06 Asia/Manila] Update executed. Rows affected: 1
+[11-Jan-2026 10:44:06 Asia/Manila] Address after update (from DB): [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:44:43 Asia/Manila] === UPDATE PROPERTY DEBUG ===
+[11-Jan-2026 10:44:43 Asia/Manila] Property ID: 9
+[11-Jan-2026 10:44:43 Asia/Manila] Address received: [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:44:43 Asia/Manila] Address length: 158
+[11-Jan-2026 10:44:43 Asia/Manila] Executing query with address: [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:44:43 Asia/Manila] Update executed. Rows affected: 1
+[11-Jan-2026 10:44:43 Asia/Manila] Address after update (from DB): [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:44:56 Asia/Manila] === UPDATE PROPERTY DEBUG ===
+[11-Jan-2026 10:44:56 Asia/Manila] Property ID: 9
+[11-Jan-2026 10:44:56 Asia/Manila] Address received: [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:44:56 Asia/Manila] Address length: 158
+[11-Jan-2026 10:44:56 Asia/Manila] Executing query with address: [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:44:56 Asia/Manila] Update executed. Rows affected: 1
+[11-Jan-2026 10:44:56 Asia/Manila] Address after update (from DB): [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:45:17 Asia/Manila] === UPDATE PROPERTY DEBUG ===
+[11-Jan-2026 10:45:17 Asia/Manila] Property ID: 1
+[11-Jan-2026 10:45:17 Asia/Manila] Address received: [7C Compound, Alabang, Muntinlupa District 2, Muntinlupa, Southern Manila District, Metro Manila, 1781, Philippines]
+[11-Jan-2026 10:45:17 Asia/Manila] Address length: 114
+[11-Jan-2026 10:45:17 Asia/Manila] Executing query with address: [7C Compound, Alabang, Muntinlupa District 2, Muntinlupa, Southern Manila District, Metro Manila, 1781, Philippines]
+[11-Jan-2026 10:45:17 Asia/Manila] Update executed. Rows affected: 1
+[11-Jan-2026 10:45:17 Asia/Manila] Address after update (from DB): [7C Compound, Alabang, Muntinlupa District 2, Muntinlupa, Southern Manila District, Metro Manila, 1781, Philippines]
+[11-Jan-2026 10:45:56 Asia/Manila] === UPDATE PROPERTY DEBUG ===
+[11-Jan-2026 10:45:56 Asia/Manila] Property ID: 4
+[11-Jan-2026 10:45:56 Asia/Manila] Address received: [Putatan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, Philippines]
+[11-Jan-2026 10:45:56 Asia/Manila] Address length: 95
+[11-Jan-2026 10:45:56 Asia/Manila] Executing query with address: [Putatan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, Philippines]
+[11-Jan-2026 10:45:56 Asia/Manila] Update executed. Rows affected: 1
+[11-Jan-2026 10:45:56 Asia/Manila] Address after update (from DB): [Putatan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, Philippines]
+[11-Jan-2026 10:47:38 Asia/Manila] === UPDATE PROPERTY DEBUG ===
+[11-Jan-2026 10:47:38 Asia/Manila] Property ID: 9
+[11-Jan-2026 10:47:38 Asia/Manila] Address received: [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:47:38 Asia/Manila] Address length: 158
+[11-Jan-2026 10:47:38 Asia/Manila] Executing query with address: [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[11-Jan-2026 10:47:38 Asia/Manila] Update executed. Rows affected: 1
+[11-Jan-2026 10:47:38 Asia/Manila] Address after update (from DB): [Parkhomes Covered Court, Golden Gate Street, Park Homes, Tunasan, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1773, Philippines]
+[12-Jan-2026 00:17:22 Asia/Manila] === SAVE PROPERTY DEBUG ===
+[12-Jan-2026 00:17:22 Asia/Manila] Title: HOUSE RENTAL IN POBLACION MUNTINLUPA
+[12-Jan-2026 00:17:22 Asia/Manila] Address: [C. Teehankee Street, Katarungan Village, Poblacion, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1776, Philippines]
+[12-Jan-2026 00:17:22 Asia/Manila] Address length: 144
+[12-Jan-2026 00:17:22 Asia/Manila] Latitude: 14.382868890302
+[12-Jan-2026 00:17:22 Asia/Manila] Longitude: 121.02144228038
+[12-Jan-2026 00:17:22 Asia/Manila] Executing INSERT query...
+[12-Jan-2026 00:17:22 Asia/Manila] Property saved with ID: 10
+[12-Jan-2026 00:17:22 Asia/Manila] Address saved in DB: [C. Teehankee Street, Katarungan Village, Poblacion, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1776, Philippines]
+[12-Jan-2026 00:17:22 Asia/Manila] Processing 5 photos...
+[12-Jan-2026 00:17:22 Asia/Manila] Photo saved: uploads/properties/property_10_6963cd121342f.jpg
+[12-Jan-2026 00:17:22 Asia/Manila] Photo saved: uploads/properties/property_10_6963cd1213ec1.jpg
+[12-Jan-2026 00:17:22 Asia/Manila] Photo saved: uploads/properties/property_10_6963cd12150f0.jpg
+[12-Jan-2026 00:17:22 Asia/Manila] Photo saved: uploads/properties/property_10_6963cd12162a6.jpg
+[12-Jan-2026 00:17:22 Asia/Manila] Photo saved: uploads/properties/property_10_6963cd1217c19.jpg
+[12-Jan-2026 00:17:22 Asia/Manila] Total photos uploaded: 5
+[12-Jan-2026 00:18:46 Asia/Manila] === UPDATE PROPERTY DEBUG ===
+[12-Jan-2026 00:18:46 Asia/Manila] Property ID: 10
+[12-Jan-2026 00:18:46 Asia/Manila] Address received: [C. Teehankee Street, Katarungan Village, Poblacion, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1776, Philippines]
+[12-Jan-2026 00:18:46 Asia/Manila] Address length: 144
+[12-Jan-2026 00:18:46 Asia/Manila] Executing query with address: [C. Teehankee Street, Katarungan Village, Poblacion, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1776, Philippines]
+[12-Jan-2026 00:18:46 Asia/Manila] Update executed. Rows affected: 1
+[12-Jan-2026 00:18:46 Asia/Manila] Address after update (from DB): [C. Teehankee Street, Katarungan Village, Poblacion, Muntinlupa District 1, Muntinlupa, Southern Manila District, Metro Manila, 1776, Philippines]
+[12-Jan-2026 23:20:16 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:20:16 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:20:20 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:20:24 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:20:24 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:20:28 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:20:51 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:20:55 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:20:55 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:21:51 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:21:55 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:21:55 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:22:51 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:22:51 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:22:55 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:23:51 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:23:51 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:23:55 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:23:59 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:23:59 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:24:03 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:24:07 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:24:07 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:24:11 Asia/Manila] Get properties error: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:24:38 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:24:38 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:24:42 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:24:42 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:24:47 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:24:47 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:24:53 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:24:53 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:24:57 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:24:57 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:25:01 Asia/Manila] Get properties error: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:25:05 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:25:05 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:25:09 Asia/Manila] Database connection exception: No connection could be made because the target machine actively refused it
+[12-Jan-2026 23:25:09 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:25:15 Asia/Manila] PHP Warning:  mysqli::__construct(): Error while reading greeting packet. PID=17508 in C:\xampp\htdocs\RENTCONNECT(2)\functions\config.php on line 27
+[12-Jan-2026 23:25:15 Asia/Manila] Database connection exception: MySQL server has gone away
+[12-Jan-2026 23:25:15 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\applications\get-applications.php:36
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\applications\get-applications.php on line 36
+[12-Jan-2026 23:25:17 Asia/Manila] Database connection exception: Host 'localhost' is not allowed to connect to this MariaDB server
+[12-Jan-2026 23:25:17 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:25:17 Asia/Manila] Database connection exception: Host 'localhost' is not allowed to connect to this MariaDB server
+[12-Jan-2026 23:25:17 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\applications\get-applications.php:36
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\applications\get-applications.php on line 36
+[12-Jan-2026 23:25:26 Asia/Manila] Database connection exception: Host 'localhost' is not allowed to connect to this MariaDB server
+[12-Jan-2026 23:25:26 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:25:26 Asia/Manila] Get properties error: Host 'localhost' is not allowed to connect to this MariaDB server
+[12-Jan-2026 23:25:30 Asia/Manila] Get properties error: Host 'localhost' is not allowed to connect to this MariaDB server
+[12-Jan-2026 23:25:30 Asia/Manila] Database connection exception: Host 'localhost' is not allowed to connect to this MariaDB server
+[12-Jan-2026 23:25:30 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:25:32 Asia/Manila] Database connection exception: Host 'localhost' is not allowed to connect to this MariaDB server
+[12-Jan-2026 23:25:32 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\applications\get-applications.php:36
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\applications\get-applications.php on line 36
+[12-Jan-2026 23:25:35 Asia/Manila] Database connection exception: Host 'localhost' is not allowed to connect to this MariaDB server
+[12-Jan-2026 23:25:35 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\applications\get-applications.php:36
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\applications\get-applications.php on line 36
+[12-Jan-2026 23:25:38 Asia/Manila] Database connection exception: Host 'localhost' is not allowed to connect to this MariaDB server
+[12-Jan-2026 23:25:38 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66
+[12-Jan-2026 23:25:40 Asia/Manila] Database connection exception: Host 'localhost' is not allowed to connect to this MariaDB server
+[12-Jan-2026 23:25:40 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on bool in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php:66
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\RENTCONNECT(2)\functions\messages\get-conversations.php on line 66

@@ -12,6 +12,19 @@ let editMapCenter = { lat: 14.3832, lng: 121.0409 }; // Edit map center
 let currentPreviewPhotos = []; // Current property photos in preview
 let currentPreviewIndex = 0; // Current photo index in preview
 
+// ==================== MESSAGING VARIABLES (Add after existing variables) ====================
+let currentConversationId = null;
+let currentTenantId = null;
+let conversations = [];
+let messages = [];
+let messageCheckInterval = null;
+
+let currentMediaTab = 'all';
+let conversationMedia = { photos: [], documents: [], all: [] };
+
+let allApplications = [];
+let currentApplicationId = null;
+
 // ==================== HELPER FUNCTION FOR PHOTO PATHS ====================
 
 function getPhotoUrl(photoPath) {
@@ -25,11 +38,14 @@ function getPhotoUrl(photoPath) {
     // Convert to string and trim
     let cleanPath = String(photoPath).trim();
     
-    // **Remove EVERYTHING after a colon (including :1)**
+    // **Remove EVERYTHING after a colon (including :1, :2, etc.)**
     if (cleanPath.includes(':')) {
         cleanPath = cleanPath.split(':')[0];
         console.log('⚠️ Removed colon suffix, new path:', cleanPath);
     }
+    
+    // Remove any trailing numbers that might have been added
+    cleanPath = cleanPath.replace(/:\d+$/, '');
     
     // If it's already a full HTTP URL, return it
     if (cleanPath.startsWith('http://') || cleanPath.startsWith('https://')) {
@@ -278,16 +294,21 @@ function pinCurrentLocation() {
 function handlePhotoUpload(event) {
     const files = Array.from(event.target.files);
     
+    console.log('📸 handlePhotoUpload called with', files.length, 'files');
+    
     // Limit to 8 photos total
     const remainingSlots = 8 - uploadedPhotos.length;
     if (remainingSlots <= 0) {
         alert('⚠️ Maximum 8 photos allowed');
+        event.target.value = '';
         return;
     }
     
     const filesToAdd = files.slice(0, remainingSlots);
+    console.log('📸 Adding', filesToAdd.length, 'files');
     
-    // Validate each file
+    // Validate and add each file
+    let addedCount = 0;
     for (const file of filesToAdd) {
         // Check file size (max 5MB)
         if (file.size > 5 * 1024 * 1024) {
@@ -302,19 +323,45 @@ function handlePhotoUpload(event) {
         }
         
         uploadedPhotos.push(file);
+        addedCount++;
+        console.log('✅ Added:', file.name);
     }
     
-    renderPhotoGrid();
+    console.log('📸 Total photos now:', uploadedPhotos.length);
+    
+    if (addedCount > 0) {
+        renderPhotoGrid();
+    }
+    
     event.target.value = ''; // Reset input
 }
 
 function renderPhotoGrid() {
     const photoGrid = document.getElementById('photoGrid');
+    
+    if (!photoGrid) {
+        console.error('❌ photoGrid element not found!');
+        return;
+    }
+    
+    console.log('🎨 Rendering', uploadedPhotos.length, 'photos');
+    
+    // Clear existing content
     photoGrid.innerHTML = '';
     
+    if (uploadedPhotos.length === 0) {
+        console.log('No photos to render');
+        return;
+    }
+    
     uploadedPhotos.forEach((file, index) => {
+        console.log(`📸 Processing photo ${index + 1}:`, file.name);
+        
         const reader = new FileReader();
+        
         reader.onload = (e) => {
+            console.log(`✅ Photo ${index + 1} loaded successfully`);
+            
             const photoItem = document.createElement('div');
             photoItem.className = 'photo-item';
             photoItem.innerHTML = `
@@ -323,6 +370,11 @@ function renderPhotoGrid() {
             `;
             photoGrid.appendChild(photoItem);
         };
+        
+        reader.onerror = (error) => {
+            console.error(`❌ Error reading photo ${index + 1}:`, error);
+        };
+        
         reader.readAsDataURL(file);
     });
 }
@@ -1661,6 +1713,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Load properties on page load
     loadProperties();
+    initializeMessaging();
     
     // Handle window resize
     window.addEventListener('resize', () => {
@@ -1680,6 +1733,985 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('sidebar').classList.add('closed');
     }
 });
+
+// ==================== MESSAGING FUNCTIONS (Add before your other functions) ====================
+
+function openMessagesPanel() {
+    const panel = document.getElementById('messagesPanel');
+    if (!panel) {
+        console.error('Messages panel not found in DOM');
+        return;
+    }
+    
+    console.log('Opening messages panel');
+    panel.classList.add('open');
+    loadLandlordConversations();
+    
+    if (window.innerWidth <= 768) {
+        const convList = document.querySelector('.conversations-list');
+        const chatArea = document.getElementById('chatArea');
+        const activeChat = document.getElementById('activeChat');
+        
+        if (convList) convList.classList.add('mobile-show');
+        if (chatArea) chatArea.classList.remove('mobile-show');
+        if (activeChat) activeChat.classList.remove('mobile-show');
+    }
+}
+
+function closeMessagesPanel() {
+    const panel = document.getElementById('messagesPanel');
+    if (panel) {
+        panel.classList.remove('open');
+    }
+}
+
+function initializeMessaging() {
+    console.log('Initializing messaging system');
+    loadLandlordConversations();
+    startMessagePolling();
+}
+
+function startMessagePolling() {
+    if (messageCheckInterval) {
+        clearInterval(messageCheckInterval);
+    }
+    
+    messageCheckInterval = setInterval(() => {
+        const panel = document.getElementById('messagesPanel');
+        if (panel && panel.classList.contains('open')) {
+            loadLandlordConversations();
+            if (currentConversationId) {
+                loadMessages(currentConversationId);
+            }
+        }
+        updateMessageBadge();
+    }, 5000);
+}
+
+async function loadLandlordConversations() {
+    try {
+        const response = await fetch('/RENTCONNECT(2)/functions/messages/get-conversations.php');
+        const data = await response.json();
+        
+        console.log('Conversations loaded:', data);
+        
+        if (data.success) {
+            conversations = data.conversations;
+            renderConversations();
+            updateMessageBadge();
+        }
+    } catch (error) {
+        console.error('Error loading conversations:', error);
+    }
+}
+
+function renderConversations() {
+    const container = document.getElementById('conversationsContainer');
+    if (!container) return;
+    
+    if (conversations.length === 0) {
+        container.innerHTML = `
+            <div class="loading-conversations">
+                <p style="color: var(--text-primary); opacity: 0.7;">No conversations yet</p>
+                <p style="font-size: 13px; opacity: 0.6;">Tenants will message you about properties</p>
+            </div>
+        `;
+        return;
+    }
+    
+    container.innerHTML = conversations.map(conv => {
+        const initials = conv.tenant_name.split(' ').map(n => n[0]).join('').toUpperCase();
+        const time = formatMessageTime(conv.last_message_time);
+        const isActive = currentConversationId === conv.conversation_id;
+        
+        return `
+            <div class="conversation-item ${isActive ? 'active' : ''} ${conv.unread_count > 0 ? 'unread' : ''}" 
+                 onclick="openConversation('${conv.conversation_id}')">
+                <div class="conversation-header">
+                    <div class="conversation-avatar">${initials}</div>
+                    <div class="conversation-info">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div class="conversation-name">${escapeHtml(conv.tenant_name)}</div>
+                            <div class="conversation-time">${time}</div>
+                        </div>
+                        <div class="conversation-property">${escapeHtml(conv.property_title)}</div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="conversation-preview">${escapeHtml(conv.last_message || 'No messages yet')}</div>
+                    ${conv.unread_count > 0 ? `<span class="unread-badge">${conv.unread_count}</span>` : ''}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function updateMessageBadge() {
+    const badge = document.getElementById('messageBadge');
+    if (!badge) return;
+    
+    const totalUnread = conversations.reduce((sum, conv) => sum + (conv.unread_count || 0), 0);
+    
+    if (totalUnread > 0) {
+        badge.textContent = totalUnread > 99 ? '99+' : totalUnread;
+        badge.style.display = 'block';
+    } else {
+        badge.style.display = 'none';
+    }
+}
+
+function formatMessageTime(timestamp, includeTime = false) {
+    if (!timestamp) return '';
+    
+    const date = new Date(timestamp);
+    const now = new Date();
+    const diffMs = now - date;
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+    
+    if (includeTime) {
+        return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    }
+    
+    if (diffMins < 1) return 'Just now';
+    if (diffMins < 60) return `${diffMins}m ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffDays < 7) return `${diffDays}d ago`;
+    
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+function formatDate(timestamp) {
+    const date = new Date(timestamp);
+    const now = new Date();
+    const diffDays = Math.floor((now - date) / 86400000);
+    
+    if (diffDays === 0) return 'Today';
+    if (diffDays === 1) return 'Yesterday';
+    if (diffDays < 7) return date.toLocaleDateString('en-US', { weekday: 'long' });
+    
+    return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+function escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+async function openConversation(conversationId) {
+    currentConversationId = conversationId;
+    
+    const conversation = conversations.find(c => c.conversation_id === conversationId);
+    if (!conversation) return;
+    
+    currentTenantId = conversation.tenant_id;
+    
+    document.getElementById('chatArea').style.display = 'none';
+    document.getElementById('activeChat').style.display = 'flex';
+    
+    const initials = conversation.tenant_name.split(' ').map(n => n[0]).join('').toUpperCase();
+    document.getElementById('chatUserAvatar').textContent = initials;
+    document.getElementById('chatUserName').textContent = conversation.tenant_name;
+    document.getElementById('chatPropertyInfo').textContent = conversation.property_title;
+    
+    if (window.innerWidth <= 768) {
+        document.querySelector('.conversations-list')?.classList.remove('mobile-show');
+        document.getElementById('activeChat')?.classList.add('mobile-show');
+    }
+    
+    await loadMessages(conversationId);
+    markConversationAsRead(conversationId);
+    renderConversations();
+}
+
+async function loadMessages(conversationId) {
+    try {
+        const response = await fetch(`/RENTCONNECT(2)/functions/messages/get-messages.php?conversation_id=${conversationId}`);
+        const data = await response.json();
+        
+        if (data.success) {
+            messages = data.messages;
+            renderMessages();
+        }
+    } catch (error) {
+        console.error('Error loading messages:', error);
+    }
+}
+
+function renderMessages() {
+    const container = document.getElementById('chatMessages');
+    if (!container) return;
+    
+    if (messages.length === 0) {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 40px 20px; color: var(--text-primary); opacity: 0.6;">
+                <p>No messages yet. Start the conversation!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    const groupedMessages = groupMessagesByDate(messages);
+    
+    let html = '';
+    for (const [date, msgs] of Object.entries(groupedMessages)) {
+        html += `
+            <div class="message-group">
+                <div class="message-date">${date}</div>
+                ${msgs.map(msg => renderMessage(msg)).join('')}
+            </div>
+        `;
+    }
+    
+    container.innerHTML = html;
+    container.scrollTop = container.scrollHeight;
+}
+
+// ==================== RENDER MESSAGE WITH ATTACHMENTS ====================
+function renderMessage(message) {
+    const isSent = message.sender_type === 'landlord'; // Change to 'tenant' for tenant dashboard
+    const time = formatMessageTime(message.sent_at, true);
+    const initials = message.sender_name.split(' ').map(n => n[0]).join('').toUpperCase();
+    
+    let messageContent = '';
+    
+    // Handle attachment
+    if (message.attachment_path) {
+        // FIX: Build correct file URL with RENTCONNECT(2) prefix
+        let fileUrl = message.attachment_path;
+        
+        // Ensure it starts with /RENTCONNECT(2)/
+        if (!fileUrl.startsWith('http://') && !fileUrl.startsWith('https://')) {
+            if (fileUrl.startsWith('/')) {
+                fileUrl = fileUrl.substring(1);
+            }
+            if (!fileUrl.startsWith('RENTCONNECT(2)/')) {
+                fileUrl = '/RENTCONNECT(2)/' + fileUrl;
+            } else {
+                fileUrl = '/' + fileUrl;
+            }
+        }
+        
+        const fileSize = formatFileSize(message.attachment_size);
+        
+        if (message.attachment_type === 'image') {
+            messageContent = `
+                <div class="message-attachment image-attachment">
+                    <img src="${fileUrl}" alt="${escapeHtml(message.attachment_name)}" onclick="openImageModal('${fileUrl}')">
+                    <div class="attachment-name">${escapeHtml(message.attachment_name)}</div>
+                </div>
+            `;
+        } else {
+            const fileIcon = getFileIconByType(message.attachment_type);
+            messageContent = `
+                <div class="message-attachment file-attachment">
+                    <a href="${fileUrl}" download="${escapeHtml(message.attachment_name)}" target="_blank">
+                        <span class="file-icon">${fileIcon}</span>
+                        <div class="file-details">
+                            <div class="file-name">${escapeHtml(message.attachment_name)}</div>
+                            <div class="file-size">${fileSize}</div>
+                        </div>
+                        <svg class="download-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </a>
+                </div>
+            `;
+        }
+    }
+    
+    // Add text message if present
+    if (message.message) {
+        messageContent += `<div class="message-text">${escapeHtml(message.message).replace(/\n/g, '<br>')}</div>`;
+    }
+    
+    return `
+        <div class="message ${isSent ? 'sent' : 'received'}">
+            <div class="message-avatar">${initials}</div>
+            <div class="message-content">
+                <div class="message-bubble">
+                    ${messageContent}
+                </div>
+                <div class="message-time">${time}</div>
+            </div>
+        </div>
+    `;
+}
+
+function groupMessagesByDate(messages) {
+    const groups = {};
+    
+    messages.forEach(msg => {
+        const date = formatDate(msg.sent_at);
+        if (!groups[date]) {
+            groups[date] = [];
+        }
+        groups[date].push(msg);
+    });
+    
+    return groups;
+}
+
+// ==================== SEND MESSAGE ====================
+async function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const message = input.value.trim();
+    
+    if (!message || !currentConversationId) return;
+    
+    try {
+        const response = await fetch('/RENTCONNECT(2)/functions/messages/send-message.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                conversation_id: currentConversationId,
+                message: message
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            input.value = '';
+            input.style.height = 'auto';
+            await loadMessages(currentConversationId);
+            await loadLandlordConversations();
+        } else {
+            alert('Failed to send message. Please try again.');
+        }
+    } catch (error) {
+        console.error('Error sending message:', error);
+        alert('An error occurred. Please try again.');
+    }
+}
+
+// ==================== ATTACHMENT HANDLING ====================
+function handleAttachmentSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    // Validate file size (10MB max)
+    const maxSize = 10 * 1024 * 1024;
+    if (file.size > maxSize) {
+        alert('File is too large. Maximum size is 10MB.');
+        event.target.value = '';
+        return;
+    }
+    
+    // Show file preview
+    showAttachmentPreview(file);
+}
+
+function showAttachmentPreview(file) {
+    const preview = document.getElementById('attachmentPreview');
+    if (!preview) return;
+    
+    const fileSize = formatFileSize(file.size);
+    const fileIcon = getFileIcon(file.type);
+    
+    preview.innerHTML = `
+        <div class="attachment-preview-item">
+            <span class="file-icon">${fileIcon}</span>
+            <div class="file-info">
+                <div class="file-name">${escapeHtml(file.name)}</div>
+                <div class="file-size">${fileSize}</div>
+            </div>
+            <button class="remove-attachment-btn" onclick="removeAttachmentPreview()">×</button>
+        </div>
+    `;
+    preview.style.display = 'block';
+}
+
+function removeAttachmentPreview() {
+    const preview = document.getElementById('attachmentPreview');
+    const fileInput = document.getElementById('attachmentInput');
+    
+    if (preview) preview.style.display = 'none';
+    if (fileInput) fileInput.value = '';
+}
+
+async function sendAttachment() {
+    const fileInput = document.getElementById('attachmentInput');
+    const messageInput = document.getElementById('messageInput');
+    const file = fileInput.files[0];
+    
+    if (!file || !currentConversationId) {
+        console.error('No file or conversation ID');
+        return;
+    }
+    
+    const formData = new FormData();
+    formData.append('attachment', file);
+    formData.append('conversation_id', currentConversationId);
+    formData.append('message', messageInput.value.trim());
+    
+    try {
+        const sendBtn = document.querySelector('.send-message-btn');
+        if (sendBtn) sendBtn.disabled = true;
+        
+        console.log('Uploading to:', '/RENTCONNECT(2)/functions/messages/upload-attachment.php');
+        console.log('Conversation ID:', currentConversationId);
+        
+        const response = await fetch('/RENTCONNECT(2)/functions/messages/upload-attachment.php', {
+            method: 'POST',
+            body: formData
+        });
+        
+        console.log('Response status:', response.status);
+        
+        const data = await response.json();
+        console.log('Response data:', data);
+        
+        if (data.success) {
+            // Clear inputs
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            removeAttachmentPreview();
+            
+            // Wait a moment then reload messages and conversations
+            setTimeout(async () => {
+                await loadMessages(currentConversationId);
+                await loadLandlordConversations();
+                
+                // Scroll to bottom
+                const chatMessages = document.getElementById('chatMessages');
+                if (chatMessages) {
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }
+            }, 300);
+        } else {
+            alert(data.message || 'Failed to send attachment. Please try again.');
+            console.error('Upload failed:', data);
+        }
+    } catch (error) {
+        console.error('Error sending attachment:', error);
+        alert('An error occurred. Please try again.');
+    } finally {
+        const sendBtn = document.querySelector('.send-message-btn');
+        if (sendBtn) sendBtn.disabled = false;
+    }
+}
+
+// ==================== FILE HELPER FUNCTIONS ====================
+function formatFileSize(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+}
+
+function getFileIcon(mimeType) {
+    if (mimeType.startsWith('image/')) return '🖼️';
+    if (mimeType === 'application/pdf') return '📄';
+    if (mimeType.includes('word')) return '📝';
+    if (mimeType.includes('excel') || mimeType.includes('spreadsheet')) return '📊';
+    if (mimeType.includes('powerpoint') || mimeType.includes('presentation')) return '📽️';
+    if (mimeType.includes('zip') || mimeType.includes('rar') || mimeType.includes('7z')) return '📦';
+    return '📎';
+}
+
+function getFileIconByType(type) {
+    const icons = {
+        'image': '🖼️',
+        'pdf': '📄',
+        'document': '📝',
+        'archive': '📦',
+        'file': '📎'
+    };
+    return icons[type] || '📎';
+}
+
+// ==================== IMAGE VIEWER ====================
+function openImageModal(imageUrl) {
+    // Create modal for full-size image viewing
+    const modal = document.createElement('div');
+    modal.className = 'image-viewer-modal';
+    modal.innerHTML = `
+        <div class="image-viewer-content">
+            <button class="close-image-viewer" onclick="this.closest('.image-viewer-modal').remove()">×</button>
+            <img src="${imageUrl}" alt="Full size image">
+        </div>
+    `;
+    modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+    };
+    document.body.appendChild(modal);
+}
+
+// ==================== HANDLE MESSAGE KEYDOWN ====================
+function handleMessageKeydown(event) {
+    const input = event.target;
+    
+    // Auto-resize textarea
+    input.style.height = 'auto';
+    input.style.height = input.scrollHeight + 'px';
+    
+    // Send on Enter (without Shift)
+    if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        
+        // Check if there's an attachment
+        const fileInput = document.getElementById('attachmentInput');
+        if (fileInput && fileInput.files.length > 0) {
+            sendAttachment();
+        } else {
+            sendMessage();
+        }
+    }
+}
+
+async function markConversationAsRead(conversationId) {
+    try {
+        await fetch('/RENTCONNECT(2)/functions/messages/mark-as-read.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                conversation_id: conversationId
+            })
+        });
+        
+        const conv = conversations.find(c => c.conversation_id === conversationId);
+        if (conv) {
+            conv.unread_count = 0;
+        }
+        
+        updateMessageBadge();
+    } catch (error) {
+        console.error('Error marking as read:', error);
+    }
+}
+
+function backToConversationsList() {
+    document.querySelector('.conversations-list')?.classList.add('mobile-show');
+    document.getElementById('activeChat')?.classList.remove('mobile-show');
+    currentConversationId = null;
+    renderConversations();
+}
+
+// Open media storage modal
+async function openMediaStorage() {
+    if (!currentConversationId) return;
+    
+    const modal = document.getElementById('mediaStorageModal');
+    if (!modal) {
+        console.error('Media storage modal not found');
+        return;
+    }
+    
+    modal.classList.add('active');
+    
+    // Load media
+    await loadConversationMedia();
+}
+
+// Close media storage modal
+function closeMediaStorage() {
+    const modal = document.getElementById('mediaStorageModal');
+    if (modal) {
+        modal.classList.remove('active');
+    }
+}
+
+// Load all media from conversation
+async function loadConversationMedia() {
+    try {
+        const response = await fetch(`/RENTCONNECT(2)/functions/messages/get-conversation-media.php?conversation_id=${currentConversationId}`);
+        const data = await response.json();
+        
+        if (data.success) {
+            conversationMedia = data.media;
+            updateMediaCounts(data.counts);
+            renderMediaTab(currentMediaTab);
+        }
+    } catch (error) {
+        console.error('Error loading media:', error);
+    }
+}
+
+// Update media counts in tabs
+function updateMediaCounts(counts) {
+    const allBadge = document.getElementById('mediaCountAll');
+    const photosBadge = document.getElementById('mediaCountPhotos');
+    const docsBadge = document.getElementById('mediaCountDocs');
+    
+    if (allBadge) allBadge.textContent = counts.total;
+    if (photosBadge) photosBadge.textContent = counts.photos;
+    if (docsBadge) docsBadge.textContent = counts.documents;
+}
+
+// Switch media tab
+function switchMediaTab(tab) {
+    currentMediaTab = tab;
+    
+    // Update active tab
+    document.querySelectorAll('.media-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.tab === tab);
+    });
+    
+    renderMediaTab(tab);
+}
+
+// Render media based on current tab
+function renderMediaTab(tab) {
+    const container = document.getElementById('mediaStorageBody');
+    if (!container) return;
+    
+    const items = conversationMedia[tab] || [];
+    
+    if (items.length === 0) {
+        container.innerHTML = `
+            <div class="media-empty">
+                <div class="media-empty-icon">📁</div>
+                <p>No ${tab === 'photos' ? 'photos' : tab === 'documents' ? 'documents' : 'media'} yet</p>
+            </div>
+        `;
+        return;
+    }
+    
+    if (tab === 'photos') {
+        renderMediaPhotoGrid(items, container);
+    } else {
+        renderFileList(items, container);
+    }
+}
+
+// Render photo grid for media
+function renderMediaPhotoGrid(photos, container) {
+    container.innerHTML = `
+        <div class="media-grid">
+            ${photos.map(photo => {
+                const fileUrl = buildFileUrl(photo.attachment_path);
+                const date = new Date(photo.sent_at).toLocaleDateString();
+                return `
+                    <div class="media-item" onclick="openImageModal('${fileUrl}')">
+                        <img src="${fileUrl}" alt="${escapeHtml(photo.attachment_name)}">
+                        <div class="media-item-info">${date}</div>
+                    </div>
+                `;
+            }).join('')}
+        </div>
+    `;
+}
+
+// Render file list
+function renderFileList(files, container) {
+    container.innerHTML = `
+        <div class="media-list">
+            ${files.map(file => {
+                const fileUrl = buildFileUrl(file.attachment_path);
+                const fileSize = formatFileSize(file.attachment_size);
+                const date = new Date(file.sent_at).toLocaleDateString();
+                const icon = getFileIconByType(file.attachment_type);
+                return `
+                    <div class="media-file-item">
+                        <div class="media-file-icon">${icon}</div>
+                        <div class="media-file-details">
+                            <div class="media-file-name">${escapeHtml(file.attachment_name)}</div>
+                            <div class="media-file-meta">
+                                ${fileSize} • ${date} • Sent by ${escapeHtml(file.sender_name)}
+                            </div>
+                        </div>
+                        <a href="${fileUrl}" download="${escapeHtml(file.attachment_name)}" target="_blank">
+                            <button class="media-file-download">Download</button>
+                        </a>
+                    </div>
+                `;
+            }).join('')}
+        </div>
+    `;
+}
+
+// Build correct file URL
+function buildFileUrl(path) {
+    if (!path) return '';
+    if (path.startsWith('http://') || path.startsWith('https://')) return path;
+    if (path.startsWith('/')) path = path.substring(1);
+    if (!path.startsWith('RENTCONNECT(2)/')) {
+        path = '/RENTCONNECT(2)/' + path;
+    } else {
+        path = '/' + path;
+    }
+    return path;
+}
+
+
+// Clean up on page unload
+window.addEventListener('beforeunload', () => {
+    if (messageCheckInterval) {
+        clearInterval(messageCheckInterval);
+    }
+}); 
+
+// Load applications when showing the section
+function loadApplications() {
+    fetch('/RENTCONNECT(2)/functions/applications/get-applications.php')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                allApplications = data.applications;
+                renderApplications();
+                populatePropertyFilter();
+            } else {
+                console.error('Failed to load applications:', data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading applications:', error);
+        });
+}
+
+function renderApplications() {
+    const tbody = document.getElementById('applicationsTableBody');
+    const emptyState = document.getElementById('emptyApplicationsState');
+    const table = document.getElementById('applicationsTable');
+    
+    // Apply filters
+    const statusFilter = document.getElementById('filterApplicationStatus').value;
+    const propertyFilter = document.getElementById('filterApplicationProperty').value;
+    
+    let filtered = allApplications.filter(app => {
+        const matchesStatus = !statusFilter || app.status === statusFilter;
+        const matchesProperty = !propertyFilter || app.property_id == propertyFilter;
+        return matchesStatus && matchesProperty;
+    });
+    
+    if (filtered.length === 0) {
+        table.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+    }
+    
+    table.style.display = 'table';
+    emptyState.style.display = 'none';
+    
+    tbody.innerHTML = filtered.map(app => {
+        const statusClass = app.status === 'pending' ? 'status-pending' : 
+                           app.status === 'approved' ? 'status-approved' : 'status-rejected';
+        const statusIcon = app.status === 'pending' ? '⏳' : 
+                          app.status === 'approved' ? '✅' : '❌';
+        
+        const appliedDate = new Date(app.applied_at).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        });
+        
+        const income = app.monthly_income ? `₱${parseInt(app.monthly_income).toLocaleString()}` : 'Not provided';
+        
+        return `
+            <tr>
+                <td>
+                    <div class="applicant-info">
+                        <div class="applicant-avatar">${app.tenant_name.split(' ').map(n => n[0]).join('').toUpperCase()}</div>
+                        <div>
+                            <div class="applicant-name">${escapeHtml(app.tenant_name)}</div>
+                            <div class="applicant-email">${escapeHtml(app.email)}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="property-info">
+                        <div class="property-title">${escapeHtml(app.property_title)}</div>
+                        <div class="property-rent">₱${parseInt(app.property_rent).toLocaleString()}/mo</div>
+                    </div>
+                </td>
+                <td>${appliedDate}</td>
+                <td>${income}</td>
+                <td><span class="status-badge ${statusClass}">${statusIcon} ${capitalizeFirst(app.status)}</span></td>
+                <td>
+                    <button class="btn-view-details" onclick="viewApplicationDetails(${app.id})">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        View
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function populatePropertyFilter() {
+    const select = document.getElementById('filterApplicationProperty');
+    const uniqueProperties = [...new Map(allApplications.map(app => 
+        [app.property_id, { id: app.property_id, title: app.property_title }]
+    )).values()];
+    
+    select.innerHTML = '<option value="">All Properties</option>' + 
+        uniqueProperties.map(prop => 
+            `<option value="${prop.id}">${escapeHtml(prop.title)}</option>`
+        ).join('');
+}
+
+function filterApplications() {
+    renderApplications();
+}
+
+function viewApplicationDetails(applicationId) {
+    const app = allApplications.find(a => a.id === applicationId);
+    if (!app) return;
+    
+    currentApplicationId = applicationId;
+    
+    // Property Info
+    document.getElementById('detailPropertyTitle').textContent = app.property_title;
+    document.getElementById('detailPropertyAddress').textContent = app.property_address;
+    document.getElementById('detailPropertyRent').textContent = `₱${parseInt(app.property_rent).toLocaleString()}/mo`;
+    document.getElementById('detailAppliedDate').textContent = new Date(app.applied_at).toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+    });
+    
+    // Applicant Info
+    document.getElementById('detailFullName').textContent = app.full_name;
+    document.getElementById('detailEmail').textContent = app.email;
+    document.getElementById('detailPhone').textContent = app.phone;
+    document.getElementById('detailCurrentAddress').textContent = app.current_address || 'Not provided';
+    
+    // Employment Info
+    document.getElementById('detailEmploymentStatus').textContent = capitalizeFirst(app.employment_status);
+    document.getElementById('detailEmployerName').textContent = app.employer_name || 'Not provided';
+    document.getElementById('detailOccupation').textContent = app.occupation || 'Not provided';
+    document.getElementById('detailMonthlyIncome').textContent = app.monthly_income ? 
+        `₱${parseInt(app.monthly_income).toLocaleString()}` : 'Not provided';
+    
+    // Reference Info
+    const referenceSection = document.getElementById('referenceSection');
+    if (app.reference_name) {
+        referenceSection.style.display = 'block';
+        document.getElementById('detailReferenceName').textContent = app.reference_name;
+        document.getElementById('detailReferencePhone').textContent = app.reference_phone || 'Not provided';
+        document.getElementById('detailReferenceRelationship').textContent = app.reference_relationship || 'Not provided';
+    } else {
+        referenceSection.style.display = 'none';
+    }
+    
+    // Additional Info
+    document.getElementById('detailMoveInDate').textContent = app.move_in_date ? 
+        new Date(app.move_in_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 
+        'Not specified';
+    
+    const messageSection = document.getElementById('messageSection');
+    if (app.message) {
+        messageSection.style.display = 'block';
+        document.getElementById('detailMessage').textContent = app.message;
+    } else {
+        messageSection.style.display = 'none';
+    }
+    
+    const idDocSection = document.getElementById('idDocumentSection');
+    if (app.id_document_path) {
+        idDocSection.style.display = 'block';
+        document.getElementById('detailIdDocument').href = '/RENTCONNECT(2)/' + app.id_document_path;
+    } else {
+        idDocSection.style.display = 'none';
+    }
+    
+    // Status Section
+    const statusSection = document.getElementById('statusSection');
+    const actionsSection = document.getElementById('applicationActions');
+    
+    if (app.status !== 'pending') {
+        statusSection.style.display = 'block';
+        actionsSection.style.display = 'none';
+        
+        document.getElementById('detailStatus').innerHTML = 
+            `<span class="status-badge status-${app.status}">${app.status === 'approved' ? '✅' : '❌'} ${capitalizeFirst(app.status)}</span>`;
+        document.getElementById('detailReviewedDate').textContent = app.reviewed_at ? 
+            new Date(app.reviewed_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 
+            'Not available';
+        
+        const notesSection = document.getElementById('landlordNotesSection');
+        if (app.landlord_notes) {
+            notesSection.style.display = 'block';
+            document.getElementById('detailLandlordNotes').textContent = app.landlord_notes;
+        } else {
+            notesSection.style.display = 'none';
+        }
+    } else {
+        statusSection.style.display = 'none';
+        actionsSection.style.display = 'flex';
+    }
+    
+    document.getElementById('applicationDetailsModal').classList.add('active');
+}
+
+function closeApplicationDetails() {
+    document.getElementById('applicationDetailsModal').classList.remove('active');
+    currentApplicationId = null;
+}
+
+async function approveApplication() {
+    if (!currentApplicationId) return;
+    
+    const notes = prompt('Add notes (optional):');
+    if (notes === null) return; // User cancelled
+    
+    await updateApplicationStatus('approved', notes);
+}
+
+async function rejectApplication() {
+    if (!currentApplicationId) return;
+    
+    const notes = prompt('Reason for rejection (optional):');
+    if (notes === null) return; // User cancelled
+    
+    if (!confirm('Are you sure you want to reject this application?')) return;
+    
+    await updateApplicationStatus('rejected', notes);
+}
+
+async function updateApplicationStatus(status, notes) {
+    try {
+        const response = await fetch('/RENTCONNECT(2)/functions/applications/update-application-status.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                application_id: currentApplicationId,
+                status: status,
+                landlord_notes: notes || ''
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            alert(`✅ Application ${status} successfully!`);
+            closeApplicationDetails();
+            loadApplications(); // Reload the list
+        } else {
+            alert('❌ ' + (data.error || 'Failed to update application'));
+        }
+    } catch (error) {
+        console.error('Error updating application:', error);
+        alert('❌ An error occurred. Please try again.');
+    }
+}
+
+// Call loadApplications when showing applications section
+const originalShowSection = showSection;
+showSection = function(sectionName) {
+    originalShowSection(sectionName);
+    if (sectionName === 'applications') {
+        loadApplications();
+    }
+};
+
+
 
 // Make functions globally accessible
 window.toggleSidebar = toggleSidebar;
@@ -1702,3 +2734,27 @@ window.searchLocation = searchLocation;
 window.pinCurrentLocation = pinCurrentLocation;
 window.searchEditLocation = searchEditLocation;
 window.pinEditLocation = pinEditLocation;
+
+//MESSAGING FUNCTIONS
+window.openMessagesPanel = openMessagesPanel;
+window.closeMessagesPanel = closeMessagesPanel;
+window.sendMessage = sendMessage;
+window.handleMessageKeydown = handleMessageKeydown;
+window.backToConversationsList = backToConversationsList;
+window.openConversation = openConversation;
+window.handleAttachmentSelect = handleAttachmentSelect;
+window.removeAttachmentPreview = removeAttachmentPreview;
+window.sendAttachment = sendAttachment;
+window.openImageModal = openImageModal;
+window.openMediaStorage = openMediaStorage;
+window.closeMediaStorage = closeMediaStorage;
+window.switchMediaTab = switchMediaTab;
+
+//APPLICATION FUNCTIONS
+window.loadApplications = loadApplications;
+window.filterApplications = filterApplications;
+window.viewApplicationDetails = viewApplicationDetails;
+window.closeApplicationDetails = closeApplicationDetails;
+window.approveApplication = approveApplication;
+window.rejectApplication = rejectApplication;
+

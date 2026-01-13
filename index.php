@@ -115,6 +115,125 @@ session_start();
             </div>
         </section>
     </div>
+    <!-- Terms of Service Modal -->
+<div id="termsModal" class="modal">
+    <div class="modal-content terms-modal-content">
+        <span class="close-btn" onclick="closeTermsModal()">&times;</span>
+        <h2>Terms of Service</h2>
+        <div class="terms-content">
+            <h3>1. Acceptance of Terms</h3>
+            <p>By creating an account on RentConnect, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our platform.</p>
+            
+            <h3>2. Data Usage and Privacy</h3>
+            <p>Your personal information (name, email, contact number) will be used exclusively for:</p>
+            <ul>
+                <li>Account creation and authentication</li>
+                <li>Facilitating rental transactions between tenants and landlords</li>
+                <li>Platform communication and notifications</li>
+                <li>Improving our services</li>
+            </ul>
+            <p><strong>We guarantee:</strong> Your data will NOT be sold, shared, or distributed to third parties without your explicit consent.</p>
+            
+            <h3>3. User Responsibilities</h3>
+            <p>As a user of RentConnect, you agree to:</p>
+            <ul>
+                <li>Provide accurate and truthful information</li>
+                <li>Maintain the confidentiality of your account credentials</li>
+                <li>Use the platform in compliance with all applicable laws</li>
+                <li>Respect other users and maintain professional conduct</li>
+            </ul>
+            
+            <h3>4. Property Listings (For Landlords)</h3>
+            <p>Landlords must ensure all property information is accurate, up-to-date, and includes legitimate ownership or authorization to rent.</p>
+            
+            <h3>5. Rental Agreements</h3>
+            <p>RentConnect facilitates connections but is not responsible for the terms of rental agreements between landlords and tenants. All agreements should be documented in writing.</p>
+            
+            <h3>6. Account Termination</h3>
+            <p>We reserve the right to suspend or terminate accounts that violate these terms or engage in fraudulent activities.</p>
+            
+            <h3>7. Limitation of Liability</h3>
+            <p>RentConnect serves as a platform connecting landlords and tenants. We are not liable for disputes, damages, or issues arising from rental agreements.</p>
+            
+            <h3>8. Changes to Terms</h3>
+            <p>We may update these terms periodically. Continued use of the platform constitutes acceptance of updated terms.</p>
+            
+            <p class="terms-footer">Last updated: January 2025</p>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy Policy Modal -->
+<div id="privacyModal" class="modal">
+    <div class="modal-content terms-modal-content">
+        <span class="close-btn" onclick="closePrivacyModal()">&times;</span>
+        <h2>Privacy Policy</h2>
+        <div class="terms-content">
+            <h3>Information We Collect</h3>
+            <p>When you create an account on RentConnect, we collect:</p>
+            <ul>
+                <li>Personal identification: First name, last name</li>
+                <li>Contact information: Email address, phone number</li>
+                <li>Account type: Tenant or Landlord designation</li>
+                <li>Authentication data: Encrypted password</li>
+            </ul>
+            
+            <h3>How We Use Your Information</h3>
+            <p>Your information is used strictly for:</p>
+            <ul>
+                <li><strong>Account Management:</strong> Creating and maintaining your RentConnect account</li>
+                <li><strong>Service Delivery:</strong> Enabling rental property searches, listings, communications, and connections</li>
+                <li><strong>Communication:</strong> Sending important updates, notifications, and support messages</li>
+                <li><strong>Security:</strong> Protecting your account and preventing fraud</li>
+                <li><strong>Platform Improvement:</strong> Analyzing usage patterns to enhance user experience (anonymized data only)</li>
+            </ul>
+            
+            <h3>Data Protection</h3>
+            <p>We implement industry-standard security measures:</p>
+            <ul>
+                <li>Password encryption using secure hashing algorithms</li>
+                <li>Secure server infrastructure with regular security updates</li>
+                <li>Limited employee access to personal data</li>
+                <li>Regular security audits and monitoring</li>
+            </ul>
+            
+            <h3>Third-Party Sharing</h3>
+            <p><strong>We DO NOT:</strong></p>
+            <ul>
+                <li>Sell your personal information to advertisers</li>
+                <li>Share your data with marketing companies</li>
+                <li>Distribute your contact information to unrelated third parties</li>
+            </ul>
+            <p><strong>Limited Exceptions:</strong></p>
+            <ul>
+                <li>Legal requirements (court orders, law enforcement requests)</li>
+                <li>Your explicit consent for specific purposes</li>
+                <li>Essential service providers (e.g., hosting, payment processing) under strict confidentiality agreements</li>
+            </ul>
+            
+            <h3>Your Rights</h3>
+            <p>You have the right to:</p>
+            <ul>
+                <li>Access your personal data at any time</li>
+                <li>Request correction of inaccurate information</li>
+                <li>Delete your account and associated data</li>
+                <li>Export your data in a portable format</li>
+                <li>Opt-out of non-essential communications</li>
+            </ul>
+            
+            <h3>Data Retention</h3>
+            <p>We retain your data for as long as your account is active. Upon account deletion, your personal information will be permanently removed within 30 days, except where required by law.</p>
+            
+            <h3>Cookies and Tracking</h3>
+            <p>We use essential cookies for authentication and session management. We do not use third-party tracking cookies for advertising purposes.</p>
+            
+            <h3>Contact Us</h3>
+            <p>For privacy concerns or data requests, contact us at: <strong>privacy@rentconnect.com</strong></p>
+            
+            <p class="terms-footer">Last updated: January 2025</p>
+        </div>
+    </div>
+</div>
 
     <!-- Footer -->
     <footer class="footer">
@@ -231,6 +350,16 @@ session_start();
                         </span>
                     </div>
                 </div>
+                <!-- Terms and Agreements -->
+<div class="form-group terms-group">
+    <label class="terms-checkbox">
+        <input type="checkbox" id="agreeTerms" required>
+        <span class="checkmark"></span>
+        <span class="terms-text">
+            I agree to the <a href="#terms" onclick="openTermsModal(); return false;">Terms of Service</a> and <a href="#privacy" onclick="openPrivacyModal(); return false;">Privacy Policy</a>. I understand that my personal information will only be used for RentConnect services and will not be shared with third parties without my consent. Protect yourself by verifying the identity of anyone you connect with!
+        </span>
+    </label>
+</div>
                 <button type="submit" class="submit-btn">Create Account</button>
             </form>
         </div>
@@ -261,6 +390,12 @@ session_start();
                     </div>
                 </div>
                 <button type="submit" class="submit-btn">Login</button>
+
+                 <!-- Don't have an account link -->
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#signup" onclick="closeRoleModal(); openSignupModal(); return false;">Sign up</a></p>
+                </div>
+            </form>
             </form>
         </div>
     </div>
